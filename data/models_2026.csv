@@ -1,60 +1,60 @@
 id,name,category,tier,unit,api_usd,wholesale_web_usd,wholesale_iap_usd,retail_payg_usd
-kling45,Kling 4.5 Preview (480p Draft; 1080p $1.18),video,top,5s 480p,0.245,0.29,0.36,0.54
 vivix_w12,Vivix W1.2,video,top,5s,0.05,0.06,0.072,0.11
+kling45,Kling 4.5 Preview,video,top,5s,0.245,0.294,0.36,0.539
 happywan,HappyWan,video,top,5s,0.5,0.6,0.72,1.1
-magi2,MAGI-2,video,top,5s,0.44,0.53,0.64,0.97
-seedance25,Seedance 2.5,video,top,5s,1.57,1.89,2.28,3.47
-kling4,Kling 4.0,video,top,5s,0.71,0.85,1.03,1.57
-seedance20,Seedance 2.0,video,top,5s,1.02,1.23,1.49,2.25
-seedance25_flash,Seedance 2.5 Flash,video,premium,5s,1.02,1.23,1.49,2.25
-seedance20_fast,Seedance 2.0 Fast,video,premium,5s,0.62,0.74,0.9,1.36
-happyhorse11,HappyHorse 1.1,video,premium,5s,0.56,0.67,0.82,1.24
-kling30_turbo,Kling 3.0 Turbo,video,premium,5s,0.51,0.61,0.73,1.11
-kling4_flash,Kling 4.0 Flash,video,premium,5s,0.42,0.51,0.62,0.94
+magi2,MAGI-2,video,top,5s,0.44,0.528,0.64,0.968
+seedance25,Seedance 2.5,video,top,5s,1.575,1.89,2.28,3.465
+kling4,Kling 4.0,video,top,5s,0.7125,0.855,1.03,1.5675
+seedance20,Seedance 2.0,video,top,5s,1.025,1.23,1.49,2.255
+seedance25_flash,Seedance 2.5 Flash,video,premium,5s,1.025,1.23,1.49,2.255
+seedance20_fast,Seedance 2.0 Fast,video,premium,5s,0.62,0.744,0.9,1.364
+happyhorse11,HappyHorse 1.1,video,premium,5s,0.5625,0.675,0.82,1.2375
+kling30_turbo,Kling 3.0 Turbo,video,premium,5s,0.505,0.606,0.73,1.111
+kling4_flash,Kling 4.0 Flash,video,premium,5s,0.425,0.51,0.62,0.935
 minimax_h3,MiniMax H3,video,value,5s,0.2,0.24,0.29,0.44
 wan30,Wan 3.0,video,premium,5s,0.4,0.48,0.58,0.88
 wan27,Wan 2.7,video,premium,5s,0.4,0.48,0.58,0.88
-kling30_omni,Kling 3.0 Omni,video,premium,5s,0.38,0.45,0.55,0.83
-pixverse6,PixVerse V6,video,value,5s,0.18,0.22,0.26,0.4
-seedance20_mini,Seedance 2.0 Mini,video,value,5s,0.2,0.25,0.3,0.45
+kling30_omni,Kling 3.0 Omni,video,premium,5s,0.3775,0.453,0.55,0.8305
+pixverse6,PixVerse V6,video,value,5s,0.18,0.216,0.26,0.396
+seedance20_mini,Seedance 2.0 Mini,video,value,5s,0.205,0.246,0.3,0.451
 seedance10_pro,Seedance 1.0 Pro,video,premium,5s,0.35,0.42,0.51,0.77
 wan26,Wan 2.6,video,premium,5s,0.35,0.42,0.51,0.77
-ltx25_pro,LTX 2.5 Pro,video,premium,6s,0.43,0.52,0.63,0.95
-kling26,Kling 2.6,video,premium,5s,0.32,0.38,0.46,0.69
-kling25_turbo,Kling 2.5 Turbo Pro,video,premium,5s,0.32,0.38,0.46,0.69
+ltx25_pro,LTX 2.5 Pro,video,premium,6s,0.432,0.5184,0.63,0.9504
+kling26,Kling 2.6,video,premium,5s,0.315,0.378,0.46,0.693
+kling25_turbo,Kling 2.5 Turbo Pro,video,premium,5s,0.315,0.378,0.46,0.693
 wan25,Wan 2.5,video,premium,5s,0.3,0.36,0.43,0.66
 hailuo02_std,MiniMax Hailuo 02,video,value,6s,0.15,0.18,0.22,0.33
-hailuo02_pro,MiniMax Hailuo 02 Pro,video,premium,6s,0.28,0.34,0.41,0.63
-gemini_omni_flash,Gemini Omni Flash 1.2,video,premium,6s,0.27,0.32,0.39,0.59
-grok_vid,Grok Imagine Video,video,value,6s,0.14,0.16,0.2,0.3
+hailuo02_pro,MiniMax Hailuo 02 Pro,video,premium,6s,0.285,0.342,0.41,0.627
+gemini_omni_flash,Gemini Omni Flash 1.2,video,premium,6s,0.27,0.324,0.39,0.594
+grok_vid,Grok Imagine Video,video,value,6s,0.135,0.162,0.2,0.297
 veo31_lite,Veo 3.1 Lite,video,premium,8s,0.15,0.18,0.22,0.33
-nano_banana_3,Nano Banana 3,photo,top,1 image,0.063,0.076,0.091,0.14
-nano_banana_pro,Nano Banana Pro,photo,top,1 image,0.09,0.11,0.13,0.2
-gpt_image_15,GPT Image 1.5,photo,top,1 image,0.11,0.13,0.16,0.24
-seedream_55,Seedream 5.5,photo,value,1 image,0.032,0.038,0.046,0.069
+nano_banana_3,Nano Banana 3,photo,top,1 image,0.063,0.0756,0.091,0.1386
+nano_banana_pro,Nano Banana Pro,photo,top,1 image,0.09,0.108,0.13,0.198
+gpt_image_15,GPT Image 1.5,photo,top,1 image,0.11,0.132,0.16,0.242
+seedream_55,Seedream 5.5,photo,value,1 image,0.0315,0.0378,0.046,0.0693
 flux2_pro,FLUX 2 Pro,photo,value,1 image,0.035,0.042,0.051,0.077
-flux31,FLUX 3.1,photo,premium,1 image,0.06,0.072,0.087,0.13
+flux31,FLUX 3.1,photo,premium,1 image,0.06,0.072,0.087,0.132
 flux_kontext_max,FLUX Kontext Max,photo,premium,1 image,0.05,0.06,0.072,0.11
-seedream_5_pro,Seedream 5.0 Pro,photo,premium,1 image,0.07,0.084,0.1,0.15
-qwen3_pro,Qwen Image 3.0 Pro,photo,premium,1 image,0.06,0.072,0.087,0.13
-flux2_flex,FLUX 2 Flex,photo,premium,1 image,0.07,0.084,0.1,0.15
-seedream_45,Seedream 4.5,photo,value,1 image,0.033,0.039,0.047,0.072
-imagen4_ultra,Google Imagen 4 Ultra,photo,premium,1 image,0.06,0.072,0.087,0.13
+seedream_5_pro,Seedream 5.0 Pro,photo,premium,1 image,0.07,0.084,0.1,0.154
+qwen3_pro,Qwen Image 3.0 Pro,photo,premium,1 image,0.06,0.072,0.087,0.132
+flux2_flex,FLUX 2 Flex,photo,premium,1 image,0.07,0.084,0.1,0.154
+seedream_45,Seedream 4.5,photo,value,1 image,0.0325,0.039,0.047,0.0715
+imagen4_ultra,Google Imagen 4 Ultra,photo,premium,1 image,0.06,0.072,0.087,0.132
 nano_banana_21,Nano Banana 2.1,photo,value,1 image,0.03,0.036,0.043,0.066
-kling4_image,Kling 4.0 Image,photo,premium,1 image,0.057,0.068,0.082,0.12
+kling4_image,Kling 4.0 Image,photo,premium,1 image,0.0565,0.0678,0.082,0.1243
 flux31_fast,FLUX 3.1 Fast,photo,premium,1 image,0.04,0.048,0.058,0.088
 ideogram_v3,Ideogram V3,photo,premium,1 image,0.05,0.06,0.072,0.11
 gpt_image_26,GPT Image 2.6,photo,value,1 image,0.025,0.03,0.036,0.055
 flux_kontext_pro,FLUX Kontext Pro,photo,value,1 image,0.025,0.03,0.036,0.055
-wan27_image,Wan 2.7 Image,photo,value,1 image,0.024,0.029,0.035,0.053
+wan27_image,Wan 2.7 Image,photo,value,1 image,0.024,0.0288,0.035,0.0528
 nano_banana_lite,Nano Banana 2 Lite,photo,value,1 image,0.02,0.024,0.029,0.044
 nano_banana,Nano Banana,photo,value,1 image,0.02,0.024,0.029,0.044
 imagen4_fast,Google Imagen 4 Fast,photo,value,1 image,0.02,0.024,0.029,0.044
 grok_photo,Grok Imagine Photo,photo,value,1 image,0.02,0.024,0.029,0.044
-seedream_50_flash,Seedream 5.0 Flash,photo,value,1 image,0.016,0.019,0.023,0.036
-ideogram_v3_turbo,Ideogram V3 Turbo,photo,value,1 image,0.018,0.021,0.025,0.039
-flux3_klein,FLUX 3 Klein,photo,value,1 image,0.013,0.015,0.018,0.028
+seedream_50_flash,Seedream 5.0 Flash,photo,value,1 image,0.0162,0.01944,0.023,0.03564
+ideogram_v3_turbo,Ideogram V3 Turbo,photo,value,1 image,0.0175,0.021,0.025,0.0385
+flux3_klein,FLUX 3 Klein,photo,value,1 image,0.0125,0.015,0.018,0.0275
 z_image,Z-Image,photo,value,1 image,0.004,0.0048,0.0058,0.0088
-suno-v6,Suno V6,audio,top,2 tracks,0.06,0.072,0.087,0.13
-seed_audio_15,Seed Audio 1.5,audio,premium,10s dub+sfx,0.1,0.12,0.15,0.22
-image_upscale,4K Photo Upscale,tool,value,1 image -> 4K,0.01,0.012,0.015,0.022
+suno-v6,Suno V6,audio,top,2 tracks,0.06,0.072,0.087,0.132
+seed_audio_15,Seed Audio 1.5,audio,premium,10s dub,0.1,0.12,0.14,0.22
+image_upscale,4K Photo Upscale,tool,value,1 image → 4K,0.01,0.012,0.014,0.022

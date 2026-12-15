@@ -1,39 +1,72 @@
 {
   "updated_at": "2026-12-15",
   "total_models": 59,
+  "counts": {
+    "video": 29,
+    "photo": 27,
+    "audioTools": 3
+  },
   "formula_web": "api_usd * 1.20",
   "formula_iap": "api_usd * 1.45",
   "formula_retail": "api_usd * 2.20",
   "source": "https://aiboom.ai/open",
+  "api_endpoint": "https://aiboom.ai/api/v2/wholesale/catalog",
   "models": [
-    {
-      "id": "kling45",
-      "name": "Kling 4.5 Preview (480p Draft / 1080p Cinema)",
-      "category": "video",
-      "tier": "top",
-      "unit": "5s (480p Draft) / 5s (1080p)",
-      "api_cost_usd": 0.245,
-      "club_web_usd": 0.29,
-      "club_iap_usd": 0.36,
-      "retail_payg_usd": 0.54,
-      "api_1080p_5s_usd": 0.985,
-      "club_1080p_5s_usd": 1.18,
-      "max_duration_sec": 45,
-      "native_audio": true,
-      "lipsync_languages": 26,
-      "provider": "fal.ai",
-      "endpoint": "kling/v4.5-preview/text-to-video"
-    },
     {
       "id": "vivix_w12",
       "name": "Vivix W1.2",
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_usd": 0.05,
-      "wholesale_web_usd": 0.06,
-      "wholesale_iap_usd": 0.072,
-      "retail_payg_usd": 0.11
+      "api_cost_usd": 0.05,
+      "club_web_usd": 0.06,
+      "club_iap_usd": 0.072,
+      "retail_payg_usd": 0.11,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.05,
+          "club_web_usd": 0.06,
+          "retail_payg_usd": 0.11
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.1,
+          "club_web_usd": 0.12,
+          "retail_payg_usd": 0.22
+        },
+        {
+          "resolution": "2k",
+          "api_cost_usd": 0.15,
+          "club_web_usd": 0.18,
+          "retail_payg_usd": 0.33
+        }
+      ]
+    },
+    {
+      "id": "kling45",
+      "name": "Kling 4.5 Preview",
+      "category": "video",
+      "tier": "top",
+      "unit": "5s",
+      "api_cost_usd": 0.245,
+      "club_web_usd": 0.294,
+      "club_iap_usd": 0.36,
+      "retail_payg_usd": 0.539,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.245,
+          "club_web_usd": 0.294,
+          "retail_payg_usd": 0.539
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.985,
+          "club_web_usd": 1.182,
+          "retail_payg_usd": 2.167
+        }
+      ]
     },
     {
       "id": "happywan",
@@ -41,10 +74,30 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_usd": 0.5,
-      "wholesale_web_usd": 0.6,
-      "wholesale_iap_usd": 0.72,
-      "retail_payg_usd": 1.1
+      "api_cost_usd": 0.5,
+      "club_web_usd": 0.6,
+      "club_iap_usd": 0.72,
+      "retail_payg_usd": 1.1,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.25,
+          "club_web_usd": 0.3,
+          "retail_payg_usd": 0.55
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.5,
+          "club_web_usd": 0.6,
+          "retail_payg_usd": 1.1
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 1,
+          "club_web_usd": 1.2,
+          "retail_payg_usd": 2.2
+        }
+      ]
     },
     {
       "id": "magi2",
@@ -52,10 +105,18 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_usd": 0.44,
-      "wholesale_web_usd": 0.53,
-      "wholesale_iap_usd": 0.64,
-      "retail_payg_usd": 0.97
+      "api_cost_usd": 0.44,
+      "club_web_usd": 0.528,
+      "club_iap_usd": 0.64,
+      "retail_payg_usd": 0.968,
+      "resolutions": [
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.44,
+          "club_web_usd": 0.528,
+          "retail_payg_usd": 0.968
+        }
+      ]
     },
     {
       "id": "seedance25",
@@ -63,10 +124,30 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_usd": 1.57,
-      "wholesale_web_usd": 1.89,
-      "wholesale_iap_usd": 2.28,
-      "retail_payg_usd": 3.47
+      "api_cost_usd": 1.575,
+      "club_web_usd": 1.89,
+      "club_iap_usd": 2.28,
+      "retail_payg_usd": 3.465,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.81,
+          "club_web_usd": 0.972,
+          "retail_payg_usd": 1.782
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 1.575,
+          "club_web_usd": 1.89,
+          "retail_payg_usd": 3.465
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 4.05,
+          "club_web_usd": 4.86,
+          "retail_payg_usd": 8.91
+        }
+      ]
     },
     {
       "id": "kling4",
@@ -74,10 +155,24 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_usd": 0.71,
-      "wholesale_web_usd": 0.85,
-      "wholesale_iap_usd": 1.03,
-      "retail_payg_usd": 1.57
+      "api_cost_usd": 0.7125,
+      "club_web_usd": 0.855,
+      "club_iap_usd": 1.03,
+      "retail_payg_usd": 1.5675,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.7125,
+          "club_web_usd": 0.855,
+          "retail_payg_usd": 1.5675
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 1.0625,
+          "club_web_usd": 1.275,
+          "retail_payg_usd": 2.3375
+        }
+      ]
     },
     {
       "id": "seedance20",
@@ -85,10 +180,30 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_usd": 1.02,
-      "wholesale_web_usd": 1.23,
-      "wholesale_iap_usd": 1.49,
-      "retail_payg_usd": 2.25
+      "api_cost_usd": 1.025,
+      "club_web_usd": 1.23,
+      "club_iap_usd": 1.49,
+      "retail_payg_usd": 2.255,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.54,
+          "club_web_usd": 0.648,
+          "retail_payg_usd": 1.188
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 1.025,
+          "club_web_usd": 1.23,
+          "retail_payg_usd": 2.255
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 2.7,
+          "club_web_usd": 3.24,
+          "retail_payg_usd": 5.94
+        }
+      ]
     },
     {
       "id": "seedance25_flash",
@@ -96,10 +211,24 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 1.02,
-      "wholesale_web_usd": 1.23,
-      "wholesale_iap_usd": 1.49,
-      "retail_payg_usd": 2.25
+      "api_cost_usd": 1.025,
+      "club_web_usd": 1.23,
+      "club_iap_usd": 1.49,
+      "retail_payg_usd": 2.255,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.54,
+          "club_web_usd": 0.648,
+          "retail_payg_usd": 1.188
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 1.025,
+          "club_web_usd": 1.23,
+          "retail_payg_usd": 2.255
+        }
+      ]
     },
     {
       "id": "seedance20_fast",
@@ -107,10 +236,24 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.62,
-      "wholesale_web_usd": 0.74,
-      "wholesale_iap_usd": 0.9,
-      "retail_payg_usd": 1.36
+      "api_cost_usd": 0.62,
+      "club_web_usd": 0.744,
+      "club_iap_usd": 0.9,
+      "retail_payg_usd": 1.364,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.295,
+          "club_web_usd": 0.354,
+          "retail_payg_usd": 0.649
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.62,
+          "club_web_usd": 0.744,
+          "retail_payg_usd": 1.364
+        }
+      ]
     },
     {
       "id": "happyhorse11",
@@ -118,10 +261,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.56,
-      "wholesale_web_usd": 0.67,
-      "wholesale_iap_usd": 0.82,
-      "retail_payg_usd": 1.24
+      "api_cost_usd": 0.5625,
+      "club_web_usd": 0.675,
+      "club_iap_usd": 0.82,
+      "retail_payg_usd": 1.2375,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.5625,
+          "club_web_usd": 0.675,
+          "retail_payg_usd": 1.2375
+        }
+      ]
     },
     {
       "id": "kling30_turbo",
@@ -129,10 +280,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.51,
-      "wholesale_web_usd": 0.61,
-      "wholesale_iap_usd": 0.73,
-      "retail_payg_usd": 1.11
+      "api_cost_usd": 0.505,
+      "club_web_usd": 0.606,
+      "club_iap_usd": 0.73,
+      "retail_payg_usd": 1.111,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.505,
+          "club_web_usd": 0.606,
+          "retail_payg_usd": 1.111
+        }
+      ]
     },
     {
       "id": "kling4_flash",
@@ -140,10 +299,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.42,
-      "wholesale_web_usd": 0.51,
-      "wholesale_iap_usd": 0.62,
-      "retail_payg_usd": 0.94
+      "api_cost_usd": 0.425,
+      "club_web_usd": 0.51,
+      "club_iap_usd": 0.62,
+      "retail_payg_usd": 0.935,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.425,
+          "club_web_usd": 0.51,
+          "retail_payg_usd": 0.935
+        }
+      ]
     },
     {
       "id": "minimax_h3",
@@ -151,10 +318,18 @@
       "category": "video",
       "tier": "value",
       "unit": "5s",
-      "api_usd": 0.2,
-      "wholesale_web_usd": 0.24,
-      "wholesale_iap_usd": 0.29,
-      "retail_payg_usd": 0.44
+      "api_cost_usd": 0.2,
+      "club_web_usd": 0.24,
+      "club_iap_usd": 0.29,
+      "retail_payg_usd": 0.44,
+      "resolutions": [
+        {
+          "resolution": "768p",
+          "api_cost_usd": 0.2,
+          "club_web_usd": 0.24,
+          "retail_payg_usd": 0.44
+        }
+      ]
     },
     {
       "id": "wan30",
@@ -162,10 +337,30 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.4,
-      "wholesale_web_usd": 0.48,
-      "wholesale_iap_usd": 0.58,
-      "retail_payg_usd": 0.88
+      "api_cost_usd": 0.4,
+      "club_web_usd": 0.48,
+      "club_iap_usd": 0.58,
+      "retail_payg_usd": 0.88,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.2,
+          "club_web_usd": 0.24,
+          "retail_payg_usd": 0.44
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.4,
+          "club_web_usd": 0.48,
+          "retail_payg_usd": 0.88
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.8,
+          "club_web_usd": 0.96,
+          "retail_payg_usd": 1.76
+        }
+      ]
     },
     {
       "id": "wan27",
@@ -173,10 +368,24 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.4,
-      "wholesale_web_usd": 0.48,
-      "wholesale_iap_usd": 0.58,
-      "retail_payg_usd": 0.88
+      "api_cost_usd": 0.4,
+      "club_web_usd": 0.48,
+      "club_iap_usd": 0.58,
+      "retail_payg_usd": 0.88,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.4,
+          "club_web_usd": 0.48,
+          "retail_payg_usd": 0.88
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.6,
+          "club_web_usd": 0.72,
+          "retail_payg_usd": 1.32
+        }
+      ]
     },
     {
       "id": "kling30_omni",
@@ -184,10 +393,24 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.38,
-      "wholesale_web_usd": 0.45,
-      "wholesale_iap_usd": 0.55,
-      "retail_payg_usd": 0.83
+      "api_cost_usd": 0.3775,
+      "club_web_usd": 0.453,
+      "club_iap_usd": 0.55,
+      "retail_payg_usd": 0.8305,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.3775,
+          "club_web_usd": 0.453,
+          "retail_payg_usd": 0.8305
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.505,
+          "club_web_usd": 0.606,
+          "retail_payg_usd": 1.111
+        }
+      ]
     },
     {
       "id": "pixverse6",
@@ -195,10 +418,24 @@
       "category": "video",
       "tier": "value",
       "unit": "5s",
-      "api_usd": 0.18,
-      "wholesale_web_usd": 0.22,
-      "wholesale_iap_usd": 0.26,
-      "retail_payg_usd": 0.4
+      "api_cost_usd": 0.18,
+      "club_web_usd": 0.216,
+      "club_iap_usd": 0.26,
+      "retail_payg_usd": 0.396,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.18,
+          "club_web_usd": 0.216,
+          "retail_payg_usd": 0.396
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.36,
+          "club_web_usd": 0.432,
+          "retail_payg_usd": 0.792
+        }
+      ]
     },
     {
       "id": "seedance20_mini",
@@ -206,10 +443,24 @@
       "category": "video",
       "tier": "value",
       "unit": "5s",
-      "api_usd": 0.2,
-      "wholesale_web_usd": 0.25,
-      "wholesale_iap_usd": 0.3,
-      "retail_payg_usd": 0.45
+      "api_cost_usd": 0.205,
+      "club_web_usd": 0.246,
+      "club_iap_usd": 0.3,
+      "retail_payg_usd": 0.451,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.095,
+          "club_web_usd": 0.114,
+          "retail_payg_usd": 0.209
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.205,
+          "club_web_usd": 0.246,
+          "retail_payg_usd": 0.451
+        }
+      ]
     },
     {
       "id": "seedance10_pro",
@@ -217,10 +468,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.35,
-      "wholesale_web_usd": 0.42,
-      "wholesale_iap_usd": 0.51,
-      "retail_payg_usd": 0.77
+      "api_cost_usd": 0.35,
+      "club_web_usd": 0.42,
+      "club_iap_usd": 0.51,
+      "retail_payg_usd": 0.77,
+      "resolutions": [
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.35,
+          "club_web_usd": 0.42,
+          "retail_payg_usd": 0.77
+        }
+      ]
     },
     {
       "id": "wan26",
@@ -228,10 +487,24 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.35,
-      "wholesale_web_usd": 0.42,
-      "wholesale_iap_usd": 0.51,
-      "retail_payg_usd": 0.77
+      "api_cost_usd": 0.35,
+      "club_web_usd": 0.42,
+      "club_iap_usd": 0.51,
+      "retail_payg_usd": 0.77,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.35,
+          "club_web_usd": 0.42,
+          "retail_payg_usd": 0.77
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.525,
+          "club_web_usd": 0.63,
+          "retail_payg_usd": 1.155
+        }
+      ]
     },
     {
       "id": "ltx25_pro",
@@ -239,10 +512,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "6s",
-      "api_usd": 0.43,
-      "wholesale_web_usd": 0.52,
-      "wholesale_iap_usd": 0.63,
-      "retail_payg_usd": 0.95
+      "api_cost_usd": 0.432,
+      "club_web_usd": 0.5184,
+      "club_iap_usd": 0.63,
+      "retail_payg_usd": 0.9504,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.432,
+          "club_web_usd": 0.5184,
+          "retail_payg_usd": 0.9504
+        }
+      ]
     },
     {
       "id": "kling26",
@@ -250,10 +531,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.32,
-      "wholesale_web_usd": 0.38,
-      "wholesale_iap_usd": 0.46,
-      "retail_payg_usd": 0.69
+      "api_cost_usd": 0.315,
+      "club_web_usd": 0.378,
+      "club_iap_usd": 0.46,
+      "retail_payg_usd": 0.693,
+      "resolutions": [
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.315,
+          "club_web_usd": 0.378,
+          "retail_payg_usd": 0.693
+        }
+      ]
     },
     {
       "id": "kling25_turbo",
@@ -261,10 +550,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.32,
-      "wholesale_web_usd": 0.38,
-      "wholesale_iap_usd": 0.46,
-      "retail_payg_usd": 0.69
+      "api_cost_usd": 0.315,
+      "club_web_usd": 0.378,
+      "club_iap_usd": 0.46,
+      "retail_payg_usd": 0.693,
+      "resolutions": [
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.315,
+          "club_web_usd": 0.378,
+          "retail_payg_usd": 0.693
+        }
+      ]
     },
     {
       "id": "wan25",
@@ -272,10 +569,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_usd": 0.3,
-      "wholesale_web_usd": 0.36,
-      "wholesale_iap_usd": 0.43,
-      "retail_payg_usd": 0.66
+      "api_cost_usd": 0.3,
+      "club_web_usd": 0.36,
+      "club_iap_usd": 0.43,
+      "retail_payg_usd": 0.66,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.3,
+          "club_web_usd": 0.36,
+          "retail_payg_usd": 0.66
+        }
+      ]
     },
     {
       "id": "hailuo02_std",
@@ -283,10 +588,18 @@
       "category": "video",
       "tier": "value",
       "unit": "6s",
-      "api_usd": 0.15,
-      "wholesale_web_usd": 0.18,
-      "wholesale_iap_usd": 0.22,
-      "retail_payg_usd": 0.33
+      "api_cost_usd": 0.15,
+      "club_web_usd": 0.18,
+      "club_iap_usd": 0.22,
+      "retail_payg_usd": 0.33,
+      "resolutions": [
+        {
+          "resolution": "768p",
+          "api_cost_usd": 0.15,
+          "club_web_usd": 0.18,
+          "retail_payg_usd": 0.33
+        }
+      ]
     },
     {
       "id": "hailuo02_pro",
@@ -294,10 +607,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "6s",
-      "api_usd": 0.28,
-      "wholesale_web_usd": 0.34,
-      "wholesale_iap_usd": 0.41,
-      "retail_payg_usd": 0.63
+      "api_cost_usd": 0.285,
+      "club_web_usd": 0.342,
+      "club_iap_usd": 0.41,
+      "retail_payg_usd": 0.627,
+      "resolutions": [
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.285,
+          "club_web_usd": 0.342,
+          "retail_payg_usd": 0.627
+        }
+      ]
     },
     {
       "id": "gemini_omni_flash",
@@ -305,10 +626,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "6s",
-      "api_usd": 0.27,
-      "wholesale_web_usd": 0.32,
-      "wholesale_iap_usd": 0.39,
-      "retail_payg_usd": 0.59
+      "api_cost_usd": 0.27,
+      "club_web_usd": 0.324,
+      "club_iap_usd": 0.39,
+      "retail_payg_usd": 0.594,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.27,
+          "club_web_usd": 0.324,
+          "retail_payg_usd": 0.594
+        }
+      ]
     },
     {
       "id": "grok_vid",
@@ -316,10 +645,18 @@
       "category": "video",
       "tier": "value",
       "unit": "6s",
-      "api_usd": 0.14,
-      "wholesale_web_usd": 0.16,
-      "wholesale_iap_usd": 0.2,
-      "retail_payg_usd": 0.3
+      "api_cost_usd": 0.135,
+      "club_web_usd": 0.162,
+      "club_iap_usd": 0.2,
+      "retail_payg_usd": 0.297,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.135,
+          "club_web_usd": 0.162,
+          "retail_payg_usd": 0.297
+        }
+      ]
     },
     {
       "id": "veo31_lite",
@@ -327,10 +664,18 @@
       "category": "video",
       "tier": "premium",
       "unit": "8s",
-      "api_usd": 0.15,
-      "wholesale_web_usd": 0.18,
-      "wholesale_iap_usd": 0.22,
-      "retail_payg_usd": 0.33
+      "api_cost_usd": 0.15,
+      "club_web_usd": 0.18,
+      "club_iap_usd": 0.22,
+      "retail_payg_usd": 0.33,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.15,
+          "club_web_usd": 0.18,
+          "retail_payg_usd": 0.33
+        }
+      ]
     },
     {
       "id": "nano_banana_3",
@@ -338,10 +683,10 @@
       "category": "photo",
       "tier": "top",
       "unit": "1 image",
-      "api_usd": 0.063,
-      "wholesale_web_usd": 0.076,
-      "wholesale_iap_usd": 0.091,
-      "retail_payg_usd": 0.14
+      "api_cost_usd": 0.063,
+      "club_web_usd": 0.0756,
+      "club_iap_usd": 0.091,
+      "retail_payg_usd": 0.1386
     },
     {
       "id": "nano_banana_pro",
@@ -349,10 +694,10 @@
       "category": "photo",
       "tier": "top",
       "unit": "1 image",
-      "api_usd": 0.09,
-      "wholesale_web_usd": 0.11,
-      "wholesale_iap_usd": 0.13,
-      "retail_payg_usd": 0.2
+      "api_cost_usd": 0.09,
+      "club_web_usd": 0.108,
+      "club_iap_usd": 0.13,
+      "retail_payg_usd": 0.198
     },
     {
       "id": "gpt_image_15",
@@ -360,10 +705,10 @@
       "category": "photo",
       "tier": "top",
       "unit": "1 image",
-      "api_usd": 0.11,
-      "wholesale_web_usd": 0.13,
-      "wholesale_iap_usd": 0.16,
-      "retail_payg_usd": 0.24
+      "api_cost_usd": 0.11,
+      "club_web_usd": 0.132,
+      "club_iap_usd": 0.16,
+      "retail_payg_usd": 0.242
     },
     {
       "id": "seedream_55",
@@ -371,10 +716,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.032,
-      "wholesale_web_usd": 0.038,
-      "wholesale_iap_usd": 0.046,
-      "retail_payg_usd": 0.069
+      "api_cost_usd": 0.0315,
+      "club_web_usd": 0.0378,
+      "club_iap_usd": 0.046,
+      "retail_payg_usd": 0.0693
     },
     {
       "id": "flux2_pro",
@@ -382,9 +727,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.035,
-      "wholesale_web_usd": 0.042,
-      "wholesale_iap_usd": 0.051,
+      "api_cost_usd": 0.035,
+      "club_web_usd": 0.042,
+      "club_iap_usd": 0.051,
       "retail_payg_usd": 0.077
     },
     {
@@ -393,10 +738,10 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.06,
-      "wholesale_web_usd": 0.072,
-      "wholesale_iap_usd": 0.087,
-      "retail_payg_usd": 0.13
+      "api_cost_usd": 0.06,
+      "club_web_usd": 0.072,
+      "club_iap_usd": 0.087,
+      "retail_payg_usd": 0.132
     },
     {
       "id": "flux_kontext_max",
@@ -404,9 +749,9 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.05,
-      "wholesale_web_usd": 0.06,
-      "wholesale_iap_usd": 0.072,
+      "api_cost_usd": 0.05,
+      "club_web_usd": 0.06,
+      "club_iap_usd": 0.072,
       "retail_payg_usd": 0.11
     },
     {
@@ -415,10 +760,10 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.07,
-      "wholesale_web_usd": 0.084,
-      "wholesale_iap_usd": 0.1,
-      "retail_payg_usd": 0.15
+      "api_cost_usd": 0.07,
+      "club_web_usd": 0.084,
+      "club_iap_usd": 0.1,
+      "retail_payg_usd": 0.154
     },
     {
       "id": "qwen3_pro",
@@ -426,10 +771,10 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.06,
-      "wholesale_web_usd": 0.072,
-      "wholesale_iap_usd": 0.087,
-      "retail_payg_usd": 0.13
+      "api_cost_usd": 0.06,
+      "club_web_usd": 0.072,
+      "club_iap_usd": 0.087,
+      "retail_payg_usd": 0.132
     },
     {
       "id": "flux2_flex",
@@ -437,10 +782,10 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.07,
-      "wholesale_web_usd": 0.084,
-      "wholesale_iap_usd": 0.1,
-      "retail_payg_usd": 0.15
+      "api_cost_usd": 0.07,
+      "club_web_usd": 0.084,
+      "club_iap_usd": 0.1,
+      "retail_payg_usd": 0.154
     },
     {
       "id": "seedream_45",
@@ -448,10 +793,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.033,
-      "wholesale_web_usd": 0.039,
-      "wholesale_iap_usd": 0.047,
-      "retail_payg_usd": 0.072
+      "api_cost_usd": 0.0325,
+      "club_web_usd": 0.039,
+      "club_iap_usd": 0.047,
+      "retail_payg_usd": 0.0715
     },
     {
       "id": "imagen4_ultra",
@@ -459,10 +804,10 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.06,
-      "wholesale_web_usd": 0.072,
-      "wholesale_iap_usd": 0.087,
-      "retail_payg_usd": 0.13
+      "api_cost_usd": 0.06,
+      "club_web_usd": 0.072,
+      "club_iap_usd": 0.087,
+      "retail_payg_usd": 0.132
     },
     {
       "id": "nano_banana_21",
@@ -470,9 +815,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.03,
-      "wholesale_web_usd": 0.036,
-      "wholesale_iap_usd": 0.043,
+      "api_cost_usd": 0.03,
+      "club_web_usd": 0.036,
+      "club_iap_usd": 0.043,
       "retail_payg_usd": 0.066
     },
     {
@@ -481,10 +826,10 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.057,
-      "wholesale_web_usd": 0.068,
-      "wholesale_iap_usd": 0.082,
-      "retail_payg_usd": 0.12
+      "api_cost_usd": 0.0565,
+      "club_web_usd": 0.0678,
+      "club_iap_usd": 0.082,
+      "retail_payg_usd": 0.1243
     },
     {
       "id": "flux31_fast",
@@ -492,9 +837,9 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.04,
-      "wholesale_web_usd": 0.048,
-      "wholesale_iap_usd": 0.058,
+      "api_cost_usd": 0.04,
+      "club_web_usd": 0.048,
+      "club_iap_usd": 0.058,
       "retail_payg_usd": 0.088
     },
     {
@@ -503,9 +848,9 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_usd": 0.05,
-      "wholesale_web_usd": 0.06,
-      "wholesale_iap_usd": 0.072,
+      "api_cost_usd": 0.05,
+      "club_web_usd": 0.06,
+      "club_iap_usd": 0.072,
       "retail_payg_usd": 0.11
     },
     {
@@ -514,9 +859,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.025,
-      "wholesale_web_usd": 0.03,
-      "wholesale_iap_usd": 0.036,
+      "api_cost_usd": 0.025,
+      "club_web_usd": 0.03,
+      "club_iap_usd": 0.036,
       "retail_payg_usd": 0.055
     },
     {
@@ -525,9 +870,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.025,
-      "wholesale_web_usd": 0.03,
-      "wholesale_iap_usd": 0.036,
+      "api_cost_usd": 0.025,
+      "club_web_usd": 0.03,
+      "club_iap_usd": 0.036,
       "retail_payg_usd": 0.055
     },
     {
@@ -536,10 +881,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.024,
-      "wholesale_web_usd": 0.029,
-      "wholesale_iap_usd": 0.035,
-      "retail_payg_usd": 0.053
+      "api_cost_usd": 0.024,
+      "club_web_usd": 0.0288,
+      "club_iap_usd": 0.035,
+      "retail_payg_usd": 0.0528
     },
     {
       "id": "nano_banana_lite",
@@ -547,9 +892,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.02,
-      "wholesale_web_usd": 0.024,
-      "wholesale_iap_usd": 0.029,
+      "api_cost_usd": 0.02,
+      "club_web_usd": 0.024,
+      "club_iap_usd": 0.029,
       "retail_payg_usd": 0.044
     },
     {
@@ -558,9 +903,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.02,
-      "wholesale_web_usd": 0.024,
-      "wholesale_iap_usd": 0.029,
+      "api_cost_usd": 0.02,
+      "club_web_usd": 0.024,
+      "club_iap_usd": 0.029,
       "retail_payg_usd": 0.044
     },
     {
@@ -569,9 +914,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.02,
-      "wholesale_web_usd": 0.024,
-      "wholesale_iap_usd": 0.029,
+      "api_cost_usd": 0.02,
+      "club_web_usd": 0.024,
+      "club_iap_usd": 0.029,
       "retail_payg_usd": 0.044
     },
     {
@@ -580,9 +925,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.02,
-      "wholesale_web_usd": 0.024,
-      "wholesale_iap_usd": 0.029,
+      "api_cost_usd": 0.02,
+      "club_web_usd": 0.024,
+      "club_iap_usd": 0.029,
       "retail_payg_usd": 0.044
     },
     {
@@ -591,10 +936,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.016,
-      "wholesale_web_usd": 0.019,
-      "wholesale_iap_usd": 0.023,
-      "retail_payg_usd": 0.036
+      "api_cost_usd": 0.0162,
+      "club_web_usd": 0.01944,
+      "club_iap_usd": 0.023,
+      "retail_payg_usd": 0.03564
     },
     {
       "id": "ideogram_v3_turbo",
@@ -602,10 +947,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.018,
-      "wholesale_web_usd": 0.021,
-      "wholesale_iap_usd": 0.025,
-      "retail_payg_usd": 0.039
+      "api_cost_usd": 0.0175,
+      "club_web_usd": 0.021,
+      "club_iap_usd": 0.025,
+      "retail_payg_usd": 0.0385
     },
     {
       "id": "flux3_klein",
@@ -613,10 +958,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.013,
-      "wholesale_web_usd": 0.015,
-      "wholesale_iap_usd": 0.018,
-      "retail_payg_usd": 0.028
+      "api_cost_usd": 0.0125,
+      "club_web_usd": 0.015,
+      "club_iap_usd": 0.018,
+      "retail_payg_usd": 0.0275
     },
     {
       "id": "z_image",
@@ -624,9 +969,9 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_usd": 0.004,
-      "wholesale_web_usd": 0.0048,
-      "wholesale_iap_usd": 0.0058,
+      "api_cost_usd": 0.004,
+      "club_web_usd": 0.0048,
+      "club_iap_usd": 0.0058,
       "retail_payg_usd": 0.0088
     },
     {
@@ -635,20 +980,20 @@
       "category": "audio",
       "tier": "top",
       "unit": "2 tracks",
-      "api_usd": 0.06,
-      "wholesale_web_usd": 0.072,
-      "wholesale_iap_usd": 0.087,
-      "retail_payg_usd": 0.13
+      "api_cost_usd": 0.06,
+      "club_web_usd": 0.072,
+      "club_iap_usd": 0.087,
+      "retail_payg_usd": 0.132
     },
     {
       "id": "seed_audio_15",
       "name": "Seed Audio 1.5",
       "category": "audio",
       "tier": "premium",
-      "unit": "10s dub+sfx",
-      "api_usd": 0.1,
-      "wholesale_web_usd": 0.12,
-      "wholesale_iap_usd": 0.15,
+      "unit": "10s dub",
+      "api_cost_usd": 0.1,
+      "club_web_usd": 0.12,
+      "club_iap_usd": 0.14,
       "retail_payg_usd": 0.22
     },
     {
@@ -656,10 +1001,10 @@
       "name": "4K Photo Upscale",
       "category": "tool",
       "tier": "value",
-      "unit": "1 image -> 4K",
-      "api_usd": 0.01,
-      "wholesale_web_usd": 0.012,
-      "wholesale_iap_usd": 0.015,
+      "unit": "1 image → 4K",
+      "api_cost_usd": 0.01,
+      "club_web_usd": 0.012,
+      "club_iap_usd": 0.014,
       "retail_payg_usd": 0.022
     }
   ]
