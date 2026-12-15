@@ -1,0 +1,553 @@
+{
+  "name": "aiboom.ai — Batch 2K Nano Banana 3 Thumbnails (Airtable/CSV + 100% Auto-Refund Safe)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Batch 2K Nano Banana 3 Thumbnails (`aiboom.ai/mcp`)\n\n**Built for zero-crash, zero-loss batch runs**\n- Reads queued rows from **Airtable** (or swap in an n8n `Extract from File` CSV node feeding `Normalize Thumbnail Row`).\n- Calls `aiboom.ai/mcp` (`quote` → `start` → `status`) using `nano_banana_3` (`2K`, supports up to 4 optional reference `imageUrls`).\n- Uses `onError: continueRegularOutput` on HTTP calls so rate limits (`429`), temporary provider blips (`502`/`503`), or failed renders **never crash the rest of your batch**.\n- **100% Auto-Refund Safety:** If `start` fails before launch, `0` credits are charged (`quoteToken` stays valid for rate-limit retries). If an upstream render fails after start, `aiboom.ai` automatically refunds `100%` back to your eternal USD wallet and this workflow marks the row `failed_refunded` for clean retry.\n\n**Pricing**\n- Web Studio Wholesale Club (`$9/mo` / `$69/yr`): `nano_banana_3` = **`$0.076`** (`API + 20%`, `0%` markup).\n- Automated MCP batch runs: Retail PAYG (`×2.2`) = **`$0.14`** per 2K thumbnail (20 credits) from your shared non-expiring `$15+` USD wallet.",
+        "height": 420,
+        "width": 520,
+        "color": 6
+      },
+      "id": "note-batch-03",
+      "name": "Batch & Refund-Safety Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -380,
+        -240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-manual-03",
+      "name": "Manual Trigger (Run Batch)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "REPLACE_WITH_AIRTABLE_BASE_ID",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Thumbnails",
+          "mode": "name"
+        },
+        "filterByFormula": "{Status} = 'Queued'",
+        "options": {}
+      },
+      "id": "airtable-search-03",
+      "name": "Airtable: Fetch Queued Rows",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        440,
+        140
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "REPLACE_WITH_AIRTABLE_CRED_ID",
+          "name": "Airtable Personal Access Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "split-rows-03",
+      "name": "Split In Batches (1 Row)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        680,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Works identically for Airtable records or CSV rows\nconst rec = $input.first().json;\nconst fields = rec.fields || rec;\nconst recordId = rec.id || String(fields.row_id || Date.now());\nconst title = String(fields.Title || fields.title || 'Untitled Thumbnail').trim();\nconst prompt = String(fields.Prompt || fields.prompt || '').trim();\nconst aspect = ['16:9', '9:16', '1:1', '3:4', '4:5'].includes(String(fields.Aspect || fields.aspect || '16:9'))\n  ? String(fields.Aspect || fields.aspect || '16:9')\n  : '16:9';\n\nconst rawRefs = String(fields.ReferenceUrls || fields.reference_urls || '').trim();\nconst imageUrls = rawRefs\n  ? rawRefs.split(/[\\s,]+/).filter((u) => u.startsWith('https://')).slice(0, 4)\n  : [];\n\nreturn [{\n  json: {\n    recordId,\n    title,\n    prompt,\n    aspect,\n    imageUrls,\n    pollAttempt: 0,\n    maxPollAttempts: 20\n  }\n}];"
+      },
+      "id": "code-norm-03",
+      "name": "Normalize Thumbnail Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: `quote-${$json.recordId}`, method: 'tools/call', params: { name: 'quote', arguments: { modelId: 'nano_banana_3', aspect: $json.aspect } } }) }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "mcp-quote-03",
+      "name": "aiboom MCP: Quote Nano Banana 3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        160
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: `start-${$('Normalize Thumbnail Row').item.json.recordId}`, method: 'tools/call', params: { name: 'start', arguments: Object.assign({ quoteToken: $json.result?.quoteToken || '', prompt: $('Normalize Thumbnail Row').item.json.prompt }, $('Normalize Thumbnail Row').item.json.imageUrls.length ? { imageUrls: $('Normalize Thumbnail Row').item.json.imageUrls } : {}) } }) }}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "mcp-start-03",
+      "name": "aiboom MCP: Start 2K Thumbnail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1400,
+        160
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $('Normalize Thumbnail Row').item.json;\nconst body = $input.first().json || {};\nconst res = body.result || {};\nconst err = body.error || null;\n\nif (!res.jobId) {\n  const code = err?.data?.code || err?.code || 'start_error';\n  const msg = err?.message || 'Unable to start job';\n  return [{\n    json: {\n      ...row,\n      startedOk: false,\n      finalStatus: code === 'rate_limit' ? 'RateLimited_Retry' : 'Failed_0CreditsLost',\n      jobId: '',\n      creditsSpent: 0,\n      refundStatus: '0 credits deducted (or 100% auto-refunded)',\n      errorMessage: `[${code}] ${msg}`\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...row,\n    startedOk: true,\n    jobId: res.jobId,\n    creditsSpent: res.creditsSpent || 20,\n    pollAttempt: 0\n  }\n}];"
+      },
+      "id": "code-check-start-03",
+      "name": "Refund-Safe Start Guard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1640,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-started",
+              "leftValue": "={{ $json.startedOk }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-started-03",
+      "name": "IF Job Started?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1880,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "wait-thumb-03",
+      "name": "Wait 5s (2K Poll)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2140,
+        100
+      ],
+      "webhookId": "wait-thumb-03"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: `status-${$json.recordId}`, method: 'tools/call', params: { name: 'status', arguments: { jobId: $json.jobId } } }) }}",
+        "options": {
+          "timeout": 20000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "mcp-status-03",
+      "name": "aiboom MCP: Poll Thumbnail Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2380,
+        100
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Wait 5s (2K Poll)').item.json;\nconst st = $input.first().json.result || {};\nconst attempt = Number(prev.pollAttempt || 0) + 1;\nconst status = String(st.status || 'running').toLowerCase();\nconst urls = Array.isArray(st.urls) ? st.urls : [];\n\nif (status === 'done') {\n  return [{\n    json: {\n      ...prev,\n      pollAttempt: attempt,\n      isTerminal: true,\n      finalStatus: 'Done',\n      thumbnailUrl: urls[0] || '',\n      refundStatus: 'Completed',\n      errorMessage: ''\n    }\n  }];\n}\n\nif (status === 'failed') {\n  return [{\n    json: {\n      ...prev,\n      pollAttempt: attempt,\n      isTerminal: true,\n      finalStatus: 'Failed_AutoRefunded',\n      thumbnailUrl: '',\n      creditsSpent: 0,\n      refundStatus: '100% auto-refunded to eternal USD wallet',\n      errorMessage: st.error || 'Upstream generation failed'\n    }\n  }];\n}\n\nif (attempt >= Number(prev.maxPollAttempts || 20)) {\n  return [{\n    json: {\n      ...prev,\n      pollAttempt: attempt,\n      isTerminal: true,\n      finalStatus: 'Timeout_CheckStatus',\n      thumbnailUrl: '',\n      refundStatus: 'Pending verification (auto-refunds if provider fails)',\n      errorMessage: `Still running after ${attempt} polls (jobId=${prev.jobId})`\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...prev,\n    pollAttempt: attempt,\n    isTerminal: false\n  }\n}];"
+      },
+      "id": "code-eval-thumb-03",
+      "name": "Evaluate Status & Refund State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2620,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-term-03",
+              "leftValue": "={{ $json.isTerminal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-term-03",
+      "name": "IF Poll Complete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "REPLACE_WITH_AIRTABLE_BASE_ID",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Thumbnails",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.recordId }}",
+            "Status": "={{ $json.finalStatus }}",
+            "JobId": "={{ $json.jobId }}",
+            "ThumbnailUrl": "={{ $json.thumbnailUrl || '' }}",
+            "CreditsSpent": "={{ $json.creditsSpent }}",
+            "RefundStatus": "={{ $json.refundStatus }}",
+            "ErrorNote": "={{ $json.errorMessage || '' }}"
+          },
+          "matchingColumns": [
+            "id"
+          ]
+        },
+        "options": {}
+      },
+      "id": "airtable-update-03",
+      "name": "Airtable: Save 2K URL & Refund Audit",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3140,
+        180
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "REPLACE_WITH_AIRTABLE_CRED_ID",
+          "name": "Airtable Personal Access Token"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Run Batch)": {
+      "main": [
+        [
+          {
+            "node": "Airtable: Fetch Queued Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable: Fetch Queued Rows": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (1 Row)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches (1 Row)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Normalize Thumbnail Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Thumbnail Row": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Quote Nano Banana 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Quote Nano Banana 3": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Start 2K Thumbnail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Start 2K Thumbnail": {
+      "main": [
+        [
+          {
+            "node": "Refund-Safe Start Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refund-Safe Start Guard": {
+      "main": [
+        [
+          {
+            "node": "IF Job Started?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Job Started?": {
+      "main": [
+        [
+          {
+            "node": "Wait 5s (2K Poll)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Airtable: Save 2K URL & Refund Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5s (2K Poll)": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Poll Thumbnail Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Poll Thumbnail Status": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Status & Refund State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Status & Refund State": {
+      "main": [
+        [
+          {
+            "node": "IF Poll Complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Poll Complete?": {
+      "main": [
+        [
+          {
+            "node": "Airtable: Save 2K URL & Refund Audit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 5s (2K Poll)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable: Save 2K URL & Refund Audit": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (1 Row)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "aiboom-mcp"
+    },
+    {
+      "name": "nano-banana-3"
+    },
+    {
+      "name": "thumbnails"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "versionId": "3a03b003-a1b0-4c03-8d03-000000000003"
+}

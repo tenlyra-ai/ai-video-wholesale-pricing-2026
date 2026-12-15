@@ -1,0 +1,756 @@
+{
+  "name": "aiboom.ai — Daily AI Video Shorts Pipeline (Cron → Sheet → MCP → Drive/R2 Archive)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily AI Video Shorts Pipeline (`aiboom.ai/mcp`)\n\n**How it works**\n1. Runs daily via Schedule Trigger (09:00 UTC).\n2. Reads rows with `status = pending` from a Google Sheet (`row_id`, `slug`, `prompt`, `model_id`, `seconds`, `aspect`, `resolution`, `max_credits`).\n3. Processes 1 video at a time (`Loop Over Items`) to respect concurrency limits.\n4. Calls `aiboom.ai/mcp` `quote` first and enforces a **hard per-clip `max_credits` budget guard** before calling `start`.\n5. Polls `status` every 15s until `done` or `failed` (failed jobs auto-refund 100% back to your eternal USD wallet).\n6. Downloads the rendered MP4 and archives it to **Google Drive** + **Cloudflare R2 (S3-compatible)**, then writes the permanent archive link back to the Sheet.\n\n**Sheet Columns Required**\n`row_id | status | slug | prompt | model_id | seconds | aspect | resolution | max_credits | job_id | credits_spent | video_url | archive_url | note`\n\n**Pricing Reminder**\n- Interactive Web Studio Wholesale Club (`$9/mo` / `$69/yr`) bills `API + 20%` (`0%` markup).\n- Automated MCP pipelines bill transparently at Retail PAYG (`API × 2.2`) from the same non-expiring `$15+` USD wallet (`vivix_w12` 5s 720p = 25 cr / `$0.11`; `kling45` 5s 480p = 80 cr / `$0.54`).",
+        "height": 450,
+        "width": 520,
+        "color": 5
+      },
+      "id": "note-shorts-02",
+      "name": "Pipeline Documentation",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -380,
+        -250
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "trigger-cron-02",
+      "name": "Daily Cron (09:00 UTC)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ShortsQueue",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "pending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sheets-read-02",
+      "name": "Google Sheets: Read Pending Prompts",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        140
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "split-batches-02",
+      "name": "Loop Over Prompts (1 at a time)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        680,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json;\nconst modelId = String(row.model_id || 'vivix_w12').trim();\nconst seconds = Number(row.seconds || 5);\nconst aspect = String(row.aspect || '9:16').trim();\nconst resolution = String(row.resolution || (modelId === 'kling45' ? '480p' : '720p')).trim();\nconst maxCredits = Number(row.max_credits || 120);\nconst slug = String(row.slug || `short-${row.row_id || Date.now()}`).replace(/[^a-zA-Z0-9_-]/g, '-');\n\nreturn [{\n  json: {\n    ...row,\n    modelId,\n    seconds,\n    aspect,\n    resolution,\n    maxCredits,\n    slug,\n    pollAttempt: 0,\n    maxPollAttempts: 24\n  }\n}];"
+      },
+      "id": "code-prep-row-02",
+      "name": "Prepare Short Parameters",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: `quote-${$json.slug}`, method: 'tools/call', params: { name: 'quote', arguments: { modelId: $json.modelId, seconds: $json.seconds, aspect: $json.aspect, resolution: $json.resolution } } }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "mcp-quote-02",
+      "name": "aiboom MCP: Quote Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        160
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-budget-ok",
+              "leftValue": "={{ Number($json.result?.credits || 999999) }}",
+              "rightValue": "={{ Number($('Prepare Short Parameters').item.json.maxCredits) }}",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-budget-02",
+      "name": "IF Quote <= Max Credits?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: `start-${$('Prepare Short Parameters').item.json.slug}`, method: 'tools/call', params: { name: 'start', arguments: { quoteToken: $json.result.quoteToken, prompt: $('Prepare Short Parameters').item.json.prompt } } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "mcp-start-02",
+      "name": "aiboom MCP: Start Video Render",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1660,
+        120
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $('Prepare Short Parameters').item.json;\nconst res = $input.first().json.result || {};\nconst err = $input.first().json.error;\nreturn [{\n  json: {\n    ...row,\n    jobId: res.jobId || '',\n    creditsSpent: res.creditsSpent || 0,\n    renderStatus: res.jobId ? 'running' : 'failed',\n    failureNote: err ? (err.message || JSON.stringify(err)) : '',\n    pollAttempt: 0\n  }\n}];"
+      },
+      "id": "code-init-poll-02",
+      "name": "Init Poll Tracker",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1900,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "wait-poll-02",
+      "name": "Wait 15s (Render Poll)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2140,
+        120
+      ],
+      "webhookId": "wait-shorts-poll-02"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: `status-${$json.slug}`, method: 'tools/call', params: { name: 'status', arguments: { jobId: $json.jobId } } }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "mcp-status-02",
+      "name": "aiboom MCP: Poll Render Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2380,
+        120
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Wait 15s (Render Poll)').item.json;\nconst st = $input.first().json.result || {};\nconst attempt = Number(prev.pollAttempt || 0) + 1;\nlet status = String(st.status || 'running').toLowerCase();\nconst urls = Array.isArray(st.urls) ? st.urls : [];\nlet note = '';\n\nif (status === 'failed') {\n  note = `Failed upstream (100% auto-refunded): ${st.error || 'provider error'}`;\n} else if (status !== 'done' && attempt >= Number(prev.maxPollAttempts || 24)) {\n  status = 'timeout';\n  note = `Timed out after ${attempt} polls; check jobId=${prev.jobId}`;\n}\n\nreturn [{\n  json: {\n    ...prev,\n    pollAttempt: attempt,\n    renderStatus: status,\n    videoUrl: urls[0] || '',\n    failureNote: note\n  }\n}];"
+      },
+      "id": "code-eval-poll-02",
+      "name": "Evaluate Render Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2620,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-terminal",
+              "leftValue": "={{ ['done', 'failed', 'timeout'].includes($json.renderStatus) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-terminal-02",
+      "name": "IF Render Finished?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-done-ok",
+              "leftValue": "={{ $json.renderStatus }}",
+              "rightValue": "done",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-done-02",
+      "name": "IF Render Succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.videoUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "http-download-mp4-02",
+      "name": "Download Signed MP4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3380,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "name": "={{ `${$json.slug}_${$json.modelId}.mp4` }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DRIVE_FOLDER_ID",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "gdrive-archive-02",
+      "name": "Archive MP4 to Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3640,
+        -120
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_DRIVE_CRED_ID",
+          "name": "Google Drive OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "bucketName": "REPLACE_WITH_R2_BUCKET_NAME",
+        "fileName": "={{ `shorts/${new Date().toISOString().slice(0, 10)}/${$json.slug}_${$json.modelId}.mp4` }}",
+        "binaryPropertyName": "data",
+        "additionalFields": {}
+      },
+      "id": "r2-archive-02",
+      "name": "Archive MP4 to Cloudflare R2 (S3)",
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        3640,
+        80
+      ],
+      "credentials": {
+        "s3": {
+          "id": "REPLACE_WITH_CLOUDFLARE_R2_S3_CRED_ID",
+          "name": "Cloudflare R2 S3 Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ShortsQueue",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_id": "={{ $('IF Render Succeeded?').item.json.row_id }}",
+            "status": "done",
+            "job_id": "={{ $('IF Render Succeeded?').item.json.jobId }}",
+            "credits_spent": "={{ $('IF Render Succeeded?').item.json.creditsSpent }}",
+            "video_url": "={{ $('IF Render Succeeded?').item.json.videoUrl }}",
+            "archive_url": "={{ $json.webViewLink || `r2://${$('IF Render Succeeded?').item.json.slug}_${$('IF Render Succeeded?').item.json.modelId}.mp4` }}",
+            "note": "Archived cleanly via aiboom.ai/mcp"
+          },
+          "matchingColumns": [
+            "row_id"
+          ]
+        },
+        "options": {}
+      },
+      "id": "sheets-update-done-02",
+      "name": "Sheet: Mark Row Done",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3920,
+        -20
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ShortsQueue",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_id": "={{ $json.row_id || $('Prepare Short Parameters').item.json.row_id }}",
+            "status": "={{ $json.renderStatus || 'skipped_budget' }}",
+            "job_id": "={{ $json.jobId || '' }}",
+            "credits_spent": 0,
+            "note": "={{ $json.failureNote || `Skipped: quote ${$json.result?.credits} cr exceeded max_credits ${$('Prepare Short Parameters').item.json.maxCredits}` }}"
+          },
+          "matchingColumns": [
+            "row_id"
+          ]
+        },
+        "options": {}
+      },
+      "id": "sheets-update-skip-02",
+      "name": "Sheet: Mark Skipped / Auto-Refunded",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3380,
+        320
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily Cron (09:00 UTC)": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Read Pending Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Read Pending Prompts": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Prompts (1 at a time)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Prompts (1 at a time)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Prepare Short Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Short Parameters": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Quote Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Quote Video": {
+      "main": [
+        [
+          {
+            "node": "IF Quote <= Max Credits?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Quote <= Max Credits?": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Start Video Render",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sheet: Mark Skipped / Auto-Refunded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Start Video Render": {
+      "main": [
+        [
+          {
+            "node": "Init Poll Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Poll Tracker": {
+      "main": [
+        [
+          {
+            "node": "Wait 15s (Render Poll)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 15s (Render Poll)": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Poll Render Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Poll Render Status": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Render Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Render Status": {
+      "main": [
+        [
+          {
+            "node": "IF Render Finished?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Render Finished?": {
+      "main": [
+        [
+          {
+            "node": "IF Render Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 15s (Render Poll)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Render Succeeded?": {
+      "main": [
+        [
+          {
+            "node": "Download Signed MP4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sheet: Mark Skipped / Auto-Refunded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Signed MP4": {
+      "main": [
+        [
+          {
+            "node": "Archive MP4 to Google Drive",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Archive MP4 to Cloudflare R2 (S3)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive MP4 to Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Sheet: Mark Row Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheet: Mark Row Done": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Prompts (1 at a time)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheet: Mark Skipped / Auto-Refunded": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Prompts (1 at a time)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "aiboom-mcp"
+    },
+    {
+      "name": "youtube-shorts"
+    },
+    {
+      "name": "video-automation"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "versionId": "2a02b002-a1b0-4c02-8d02-000000000002"
+}

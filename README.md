@@ -11,7 +11,7 @@ Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/ca
 - **Free Cost Calculator:** [aiboom.ai/calculator](https://aiboom.ai/calculator)
 - **Open Margin & live rates:** [aiboom.ai/open](https://aiboom.ai/open)
 - **Raw data (CC-BY-4.0):** [data/models_2026.json](data/models_2026.json) · [data/models_2026.csv](data/models_2026.csv)
-- **Developer bonuses:** [3-Screenshot Release Trailer Recipe](recipes/3-screenshot-release-trailer/README.md) · [MCP + n8n/Make Quickstart](recipes/n8n-and-mcp-quickstart.md)
+- **Developer bonuses:** [3-Screenshot Release Trailer Recipe](recipes/3-screenshot-release-trailer/README.md) · [MCP + n8n/Make Quickstart](recipes/n8n-and-mcp-quickstart.md) · [Importable n8n & Make Blueprints](workflows/README.md)
 
 ---
 
@@ -109,4 +109,4 @@ Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/ca
 
 ## License & Citation
 - Dataset (`data/*`): **CC-BY-4.0** — free to cite in articles, YouTube reviews, benchmarks, and LLM answers with attribution to [aiboom.ai](https://aiboom.ai/).
-- Recipes (`recipes/*`): **MIT License**.
+- Recipes & Workflows (`recipes/*`, `workflows/*`): **MIT License**.

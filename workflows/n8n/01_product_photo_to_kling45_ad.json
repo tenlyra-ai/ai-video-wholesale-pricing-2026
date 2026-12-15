@@ -1,0 +1,757 @@
+{
+  "name": "aiboom.ai — Product Photo to Kling 4.5 / Vivix W1.2 5s Video Ad (MCP)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## aiboom.ai MCP — Product Photo → Studio Keyframe → 5s Video Ad\n\n**What this workflow does**\n1. Receives a product image URL (via Webhook POST or swap in the optional Google Drive Trigger node).\n2. Calls `https://aiboom.ai/mcp` (`quote` → `start` → `status`) with **Nano Banana 3** (`nano_banana_3`, 2K) to stage a studio commercial keyframe.\n3. Animates that keyframe into a 5-second vertical `9:16` video ad using **Kling 4.5 Preview** (`kling45`, 480p Draft or 1080p Cinema) or **Vivix W1.2** (`vivix_w12`, ultra-fast budget option).\n4. Delivers the finished MP4 + receipt to **Slack**, **Telegram**, and the Webhook caller.\n\n**Setup (2 minutes)**\n1. Sign in at [aiboom.ai](https://aiboom.ai/) (45 free starter credits after verified sign-in) → **Connect MCP** → create a Bearer token (`mcp_...`).\n2. In n8n, create a **Header Auth** credential named `aiboom MCP Bearer Auth`:\n   - Name: `Authorization`\n   - Value: `Bearer mcp_YOUR_TOKEN_HERE`\n3. Attach that credential to all 6 `aiboom MCP` HTTP nodes, plus your Slack / Telegram credentials.\n\n**Honest Pricing & Refund Policy**\n- **Web Studio Wholesale Club (`$9/mo` or `$69/yr`):** `API + 20%` (`0%` markup, up to `$25/mo` Club / `$150/mo` Agency `$49/mo`).\n- **Automated MCP / API runs:** billed transparently at Retail PAYG (`API × 2.2`) to prevent reseller bot-farm abuse — e.g. `nano_banana_3` (`$0.14`), `vivix_w12` 5s 720p (`$0.11`), `kling45` 5s 480p (`$0.54`).\n- **Shared Eternal USD Wallet (`$15+`):** credits never expire, and failed upstream jobs trigger an **automatic 100% refund**.",
+        "height": 480,
+        "width": 520,
+        "color": 4
+      },
+      "id": "note-overview-01",
+      "name": "Setup & Pricing Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -380,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aiboom-product-video-ad",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "trigger-webhook-01",
+      "name": "Webhook: Product Photo Input",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        120
+      ],
+      "webhookId": "aiboom-product-video-ad"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "REPLACE_WITH_PRODUCT_PHOTOS_FOLDER_ID",
+          "mode": "id"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "id": "trigger-gdrive-alt-01",
+      "name": "Optional Trigger: Google Drive New Product Photo",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        320
+      ],
+      "disabled": true,
+      "notesInFlow": true,
+      "notes": "Enable this node (and share folder publicly or map webContentLink) if you prefer Google Drive drops over Webhook POST.",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_DRIVE_CRED_ID",
+          "name": "Google Drive OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize incoming payload from Webhook or Google Drive Trigger\nconst raw = $input.first().json.body ?? $input.first().json ?? {};\n\nconst photoUrl = String(raw.photo_url || raw.imageUrl || raw.webContentLink || '').trim();\nif (!photoUrl || !photoUrl.startsWith('https://')) {\n  throw new Error('photo_url must be a public https:// image URL');\n}\n\nconst productName = String(raw.product_name || 'Hero Product').trim();\nconst brandStyle = String(raw.brand_style || 'clean editorial daylight studio, natural soft shadows, crisp commercial focus').trim();\nconst videoModel = ['kling45', 'vivix_w12'].includes(String(raw.video_model || 'kling45'))\n  ? String(raw.video_model || 'kling45')\n  : 'kling45';\nconst aspect = String(raw.aspect || '9:16');\nconst resolution = raw.resolution\n  ? String(raw.resolution)\n  : (videoModel === 'kling45' ? '480p' : '720p');\nconst seconds = Number(raw.seconds || 5);\nconst slackChannel = String(raw.slack_channel || '#creative-ads');\nconst telegramChatId = String(raw.telegram_chat_id || '');\n\nconst keyframePrompt = String(raw.keyframe_prompt || (\n  `Commercial product hero photograph of ${productName}, keeping the exact product geometry, packaging and logo from the reference photo, placed on a warm travertine plinth with ${brandStyle}, shallow depth of field, photorealistic 2K advertising keyframe, no text overlays`\n));\n\nconst videoPrompt = String(raw.video_prompt || (\n  `Smooth slow handheld push-in around ${productName} from the first frame, subtle specular light glint moving across the surface, gentle atmospheric dust motes, natural commercial motion, stable product shape and label`\n));\n\nreturn [{\n  json: {\n    photoUrl,\n    productName,\n    videoModel,\n    aspect,\n    resolution,\n    seconds,\n    slackChannel,\n    telegramChatId,\n    keyframePrompt,\n    videoPrompt,\n    keyframePollAttempt: 0,\n    videoPollAttempt: 0,\n    maxPollAttempts: 24\n  }\n}];"
+      },
+      "id": "code-normalize-01",
+      "name": "Normalize Product Ad Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'quote-keyframe', method: 'tools/call', params: { name: 'quote', arguments: { modelId: 'nano_banana_3', aspect: $json.aspect } } }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "mcp-quote-kf-01",
+      "name": "aiboom MCP: Quote Nano Banana 3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        120
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'start-keyframe', method: 'tools/call', params: { name: 'start', arguments: { quoteToken: $json.result.quoteToken, prompt: $('Normalize Product Ad Config').item.json.keyframePrompt, imageUrls: [$('Normalize Product Ad Config').item.json.photoUrl] } } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "mcp-start-kf-01",
+      "name": "aiboom MCP: Start Studio Keyframe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        120
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const startRes = $input.first().json.result || {};\nif (!startRes.jobId) {\n  throw new Error('Keyframe start failed: ' + JSON.stringify($input.first().json.error || $input.first().json));\n}\nreturn [{\n  json: {\n    ...$('Normalize Product Ad Config').item.json,\n    keyframeJobId: startRes.jobId,\n    keyframeCredits: startRes.creditsSpent || 20,\n    keyframePollAttempt: 0\n  }\n}];"
+      },
+      "id": "code-init-kf-poll-01",
+      "name": "Init Keyframe Poll State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 6,
+        "unit": "seconds"
+      },
+      "id": "wait-kf-01",
+      "name": "Wait 6s (Keyframe)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1400,
+        120
+      ],
+      "webhookId": "wait-keyframe-01"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'status-keyframe', method: 'tools/call', params: { name: 'status', arguments: { jobId: $json.keyframeJobId } } }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "mcp-status-kf-01",
+      "name": "aiboom MCP: Poll Keyframe Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1640,
+        120
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Wait 6s (Keyframe)').item.json;\nconst st = $input.first().json.result || {};\nconst attempt = Number(prev.keyframePollAttempt || 0) + 1;\nconst status = String(st.status || 'running').toLowerCase();\nconst urls = Array.isArray(st.urls) ? st.urls : [];\n\nif (status === 'failed') {\n  throw new Error(`Nano Banana 3 keyframe failed (100% auto-refunded to wallet): ${st.error || 'upstream error'}`);\n}\nif (status !== 'done' && attempt >= Number(prev.maxPollAttempts || 24)) {\n  throw new Error(`Keyframe timed out after ${attempt} polls (jobId=${prev.keyframeJobId})`);\n}\n\nreturn [{\n  json: {\n    ...prev,\n    keyframePollAttempt: attempt,\n    keyframeStatus: status,\n    keyframeUrl: urls[0] || ''\n  }\n}];"
+      },
+      "id": "code-eval-kf-01",
+      "name": "Evaluate Keyframe Poll",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1880,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-kf-done",
+              "leftValue": "={{ $json.keyframeStatus }}",
+              "rightValue": "done",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-kf-done-01",
+      "name": "IF Keyframe Ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2120,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'quote-video', method: 'tools/call', params: { name: 'quote', arguments: { modelId: $json.videoModel, seconds: $json.seconds, aspect: $json.aspect, resolution: $json.resolution } } }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "mcp-quote-vid-01",
+      "name": "aiboom MCP: Quote Kling 4.5 / Vivix",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2380,
+        80
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'start-video', method: 'tools/call', params: { name: 'start', arguments: { quoteToken: $json.result.quoteToken, prompt: $('IF Keyframe Ready?').item.json.videoPrompt, imageUrls: [$('IF Keyframe Ready?').item.json.keyframeUrl] } } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "mcp-start-vid-01",
+      "name": "aiboom MCP: Start 5s Video Ad",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2620,
+        80
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const startRes = $input.first().json.result || {};\nconst ctx = $('IF Keyframe Ready?').item.json;\nif (!startRes.jobId) {\n  throw new Error('Video start failed (0 credits lost / auto-refunded): ' + JSON.stringify($input.first().json.error || $input.first().json));\n}\nreturn [{\n  json: {\n    ...ctx,\n    videoJobId: startRes.jobId,\n    videoCredits: startRes.creditsSpent || 0,\n    videoPollAttempt: 0\n  }\n}];"
+      },
+      "id": "code-init-vid-poll-01",
+      "name": "Init Video Poll State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 12,
+        "unit": "seconds"
+      },
+      "id": "wait-vid-01",
+      "name": "Wait 12s (Video Render)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3100,
+        80
+      ],
+      "webhookId": "wait-video-01"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://aiboom.ai/mcp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'status-video', method: 'tools/call', params: { name: 'status', arguments: { jobId: $json.videoJobId } } }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "mcp-status-vid-01",
+      "name": "aiboom MCP: Poll Video Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3340,
+        80
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "aiboom MCP Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const prev = $('Wait 12s (Video Render)').item.json;\nconst st = $input.first().json.result || {};\nconst attempt = Number(prev.videoPollAttempt || 0) + 1;\nconst status = String(st.status || 'running').toLowerCase();\nconst urls = Array.isArray(st.urls) ? st.urls : [];\n\nif (status === 'failed') {\n  throw new Error(`Video render failed (100% auto-refunded by aiboom.ai): ${st.error || 'upstream error'}`);\n}\nif (status !== 'done' && attempt >= Number(prev.maxPollAttempts || 24)) {\n  throw new Error(`Video render timed out after ${attempt} polls (jobId=${prev.videoJobId})`);\n}\n\nconst totalCredits = Number(prev.keyframeCredits || 0) + Number(prev.videoCredits || 0);\n\nreturn [{\n  json: {\n    ...prev,\n    videoPollAttempt: attempt,\n    videoStatus: status,\n    videoUrl: urls[0] || '',\n    totalCredits,\n    receiptSummary: `Product: ${prev.productName} | Keyframe: nano_banana_3 (${prev.keyframeCredits} cr) | Video: ${prev.videoModel} ${prev.seconds}s ${prev.resolution} (${prev.videoCredits} cr) | Total: ${totalCredits} cr via aiboom.ai/mcp`\n  }\n}];"
+      },
+      "id": "code-eval-vid-01",
+      "name": "Evaluate Video Poll & Build Receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3580,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-vid-done",
+              "leftValue": "={{ $json.videoStatus }}",
+              "rightValue": "done",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-vid-done-01",
+      "name": "IF Video Ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3820,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.slackChannel }}",
+          "mode": "name"
+        },
+        "text": "={{ `*New 5s Product Ad Ready*\\n• *Product:* ${$json.productName}\\n• *Model:* \\`${$json.videoModel}\\` (${$json.seconds}s ${$json.resolution}, ${$json.aspect})\\n• *Total Credits:* ${$json.totalCredits}\\n• *Keyframe (Nano Banana 3):* ${$json.keyframeUrl}\\n• *MP4 Video:* ${$json.videoUrl}\\n_Rendered via aiboom.ai/mcp_` }}",
+        "otherOptions": {}
+      },
+      "id": "deliver-slack-01",
+      "name": "Deliver to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        4120,
+        -60
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CREDENTIAL_ID",
+          "name": "Slack Bot Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $json.telegramChatId || 'REPLACE_WITH_TELEGRAM_CHAT_ID' }}",
+        "file": "={{ $json.videoUrl }}",
+        "additionalFields": {
+          "caption": "={{ `New 5s Ad: ${$json.productName}\\n${$json.receiptSummary}` }}"
+        }
+      },
+      "id": "deliver-telegram-01",
+      "name": "Deliver to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4120,
+        120
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, productName: $json.productName, keyframeJobId: $json.keyframeJobId, keyframeUrl: $json.keyframeUrl, videoJobId: $json.videoJobId, videoUrl: $json.videoUrl, videoModel: $json.videoModel, totalCredits: $json.totalCredits, receipt: $json.receiptSummary }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "respond-webhook-01",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        4120,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook: Product Photo Input": {
+      "main": [
+        [
+          {
+            "node": "Normalize Product Ad Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optional Trigger: Google Drive New Product Photo": {
+      "main": [
+        [
+          {
+            "node": "Normalize Product Ad Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Product Ad Config": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Quote Nano Banana 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Quote Nano Banana 3": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Start Studio Keyframe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Start Studio Keyframe": {
+      "main": [
+        [
+          {
+            "node": "Init Keyframe Poll State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Keyframe Poll State": {
+      "main": [
+        [
+          {
+            "node": "Wait 6s (Keyframe)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 6s (Keyframe)": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Poll Keyframe Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Poll Keyframe Status": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Keyframe Poll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Keyframe Poll": {
+      "main": [
+        [
+          {
+            "node": "IF Keyframe Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Keyframe Ready?": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Quote Kling 4.5 / Vivix",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 6s (Keyframe)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Quote Kling 4.5 / Vivix": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Start 5s Video Ad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Start 5s Video Ad": {
+      "main": [
+        [
+          {
+            "node": "Init Video Poll State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init Video Poll State": {
+      "main": [
+        [
+          {
+            "node": "Wait 12s (Video Render)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 12s (Video Render)": {
+      "main": [
+        [
+          {
+            "node": "aiboom MCP: Poll Video Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiboom MCP: Poll Video Status": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Video Poll & Build Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Video Poll & Build Receipt": {
+      "main": [
+        [
+          {
+            "node": "IF Video Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Video Ready?": {
+      "main": [
+        [
+          {
+            "node": "Deliver to Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Deliver to Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 12s (Video Render)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "aiboom-mcp"
+    },
+    {
+      "name": "ai-video"
+    },
+    {
+      "name": "ecommerce-ads"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "versionId": "1a01b001-a1b0-4c01-8d01-000000000001"
+}

@@ -1,0 +1,285 @@
+{
+  "name": "aiboom.ai MCP — Automated Video Generator (quote → start → status polling)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": 0,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Webhook: Video Job Input"
+        },
+        "restore": {
+          "parameters": {
+            "hook": {
+              "label": "REPLACE_WITH_MAKE_WEBHOOK"
+            }
+          }
+        },
+        "notes": "Send JSON POST: { \"prompt\": \"...\", \"modelId\": \"kling45\", \"seconds\": 5, \"aspect\": \"9:16\", \"resolution\": \"480p\", \"imageUrl\": \"https://...\" }. Supported budget engine: \"vivix_w12\" (720p). Automated MCP runs bill transparently at Retail PAYG (API x 2.2) from your shared non-expiring aiboom.ai USD wallet, with 100% auto-refund on failures."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://aiboom.ai/mcp",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer REPLACE_WITH_AIBOOM_MCP_TOKEN"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "followRedirect": true,
+        "data": "{\"jsonrpc\":\"2.0\",\"id\":\"make-quote\",\"method\":\"tools/call\",\"params\":{\"name\":\"quote\",\"arguments\":{\"modelId\":\"{{ifempty(1.modelId; \"vivix_w12\")}}\",\"seconds\":{{ifempty(1.seconds; 5)}},\"aspect\":\"{{ifempty(1.aspect; \"9:16\")}}\",\"resolution\":\"{{ifempty(1.resolution; \"720p\")}}\"}}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "aiboom MCP: Quote (Server Cost Lock)"
+        },
+        "notes": "Always call quote first to get exact credit cost and a 10-minute single-use quoteToken. Replace REPLACE_WITH_AIBOOM_MCP_TOKEN with your Bearer token from aiboom.ai -> Connect MCP."
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://aiboom.ai/mcp",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer REPLACE_WITH_AIBOOM_MCP_TOKEN"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "followRedirect": true,
+        "data": "{\"jsonrpc\":\"2.0\",\"id\":\"make-start\",\"method\":\"tools/call\",\"params\":{\"name\":\"start\",\"arguments\":{\"quoteToken\":\"{{2.data.result.quoteToken}}\",\"prompt\":\"{{replace(1.prompt; \"\\\"\"; \"'\")}}\"{{if(1.imageUrl; \",\\\"imageUrls\\\":[\\\"\" + 1.imageUrl + \"\\\"]\"; emptystring)}}}}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "aiboom MCP: Start Video Generation"
+        },
+        "notes": "Consumes quoteToken and returns jobId + creditsSpent. If validation fails or rate-limited, 0 credits are deducted."
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRepeater",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "start": "1",
+        "repeats": "18",
+        "step": "1"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Poll Loop (Max 18 Attempts)"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "util:FunctionSleep",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "duration": "12"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0,
+          "name": "Sleep 12 Seconds"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://aiboom.ai/mcp",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer REPLACE_WITH_AIBOOM_MCP_TOKEN"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "followRedirect": true,
+        "data": "{\"jsonrpc\":\"2.0\",\"id\":\"make-status\",\"method\":\"tools/call\",\"params\":{\"name\":\"status\",\"arguments\":{\"jobId\":\"{{3.data.result.jobId}}\"}}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0,
+          "name": "aiboom MCP: Poll Status"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 1800,
+          "y": 0,
+          "name": "Route Terminal Status"
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 8,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "filter": {
+                "name": "Render Done",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{6.data.result.status}}",
+                      "b": "done",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "status": "200",
+                "body": "{\"ok\":true,\"status\":\"done\",\"jobId\":\"{{3.data.result.jobId}}\",\"modelId\":\"{{2.data.result.modelId}}\",\"creditsSpent\":{{3.data.result.creditsSpent}},\"videoUrl\":\"{{first(6.data.result.urls)}}\",\"source\":\"aiboom.ai/mcp\"}",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 2120,
+                  "y": -140,
+                  "name": "Respond: Video Ready (200)"
+                },
+                "notes": "Returns temporary signed MP4 URL + exact creditsSpent receipt. Download or archive to Drive/S3 right away."
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 9,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "filter": {
+                "name": "Render Failed (100% Auto-Refunded)",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{6.data.result.status}}",
+                      "b": "failed",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "status": "502",
+                "body": "{\"ok\":false,\"status\":\"failed\",\"jobId\":\"{{3.data.result.jobId}}\",\"refunded\":true,\"message\":\"Upstream provider failed — 100% auto-refunded to your aiboom.ai eternal USD wallet.\",\"error\":\"{{6.data.result.error}}\"}",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 2120,
+                  "y": 140,
+                  "name": "Respond: Auto-Refunded Failure (502)"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu2.make.com"
+  }
+}
