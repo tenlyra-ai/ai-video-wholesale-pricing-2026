@@ -1,6 +1,6 @@
 # AI Video, Photo & Music Wholesale Pricing Benchmark (2026 · 58 Models)
 
-Open, machine-readable dataset comparing **direct provider API costs**, **wholesale club rates (`API + 20%` payment/infra fee, `0%` markup)**, and **2026 retail subscription pricing** across **58 live generative AI models** (28 Video, 27 Photo, 2 Audio, 1 4K Upscale Tool).
+Open, machine-readable dataset comparing **direct provider API costs**, **wholesale club rates (`API + 20%` payment/infra fee, `0%` markup)**, and **2026 retail subscription pricing** across **59 live generative AI models** (28 Video, 27 Photo, 2 Audio, 1 4K Upscale Tool).
 
 - **Live interactive calculator & full catalog:** [aiboom.ai](https://aiboom.ai/)
 - **Free Cost Calculator:** [aiboom.ai/calculator](https://aiboom.ai/calculator)
@@ -9,6 +9,8 @@ Open, machine-readable dataset comparing **direct provider API costs**, **wholes
 - **Developer bonuses:** [3-Screenshot Release Trailer Recipe](recipes/3-screenshot-release-trailer/README.md) · [MCP + n8n/Make Quickstart](recipes/n8n-and-mcp-quickstart.md)
 
 ---
+
+> **Day-0 Update (Dec 15, 2026):** **Kling 4.5 Preview** (`fal.ai`, `3-45s` single pass + 26-language native lipsync) is now live as Model #59: **480p Draft `$0.049/s` (`$0.29/5s` Club)** · **1080p Cinema `$0.197/s` (`$1.18/5s` Club)**. Full benchmark: https://aiboom.ai/blog/kling-4-5-preview-wholesale-price-45s-benchmark/
 
 ## Retail Subscriptions vs Wholesale Club (2026 USD)
 

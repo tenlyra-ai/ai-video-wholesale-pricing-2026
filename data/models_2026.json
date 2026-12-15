@@ -1,11 +1,29 @@
 {
   "updated_at": "2026-12-15",
-  "total_models": 58,
+  "total_models": 59,
   "formula_web": "api_usd * 1.20",
   "formula_iap": "api_usd * 1.45",
   "formula_retail": "api_usd * 2.20",
   "source": "https://aiboom.ai/open",
   "models": [
+    {
+      "id": "kling45",
+      "name": "Kling 4.5 Preview (480p Draft / 1080p Cinema)",
+      "category": "video",
+      "tier": "top",
+      "unit": "5s (480p Draft) / 5s (1080p)",
+      "api_cost_usd": 0.245,
+      "club_web_usd": 0.29,
+      "club_iap_usd": 0.36,
+      "retail_payg_usd": 0.54,
+      "api_1080p_5s_usd": 0.985,
+      "club_1080p_5s_usd": 1.18,
+      "max_duration_sec": 45,
+      "native_audio": true,
+      "lipsync_languages": 26,
+      "provider": "fal.ai",
+      "endpoint": "kling/v4.5-preview/text-to-video"
+    },
     {
       "id": "vivix_w12",
       "name": "Vivix W1.2",
