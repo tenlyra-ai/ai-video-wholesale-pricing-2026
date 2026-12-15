@@ -1,5 +1,5 @@
 id,name,category,tier,unit,api_usd,wholesale_web_usd,wholesale_iap_usd,retail_payg_usd
-kling45,Kling 4.5 Preview (480p Draft),video,top,5s 480p,0.245,,,0.54
+kling45,Kling 4.5 Preview (480p Draft; 1080p $1.18),video,top,5s 480p,0.245,0.29,0.36,0.54
 vivix_w12,Vivix W1.2,video,top,5s,0.05,0.06,0.072,0.11
 happywan,HappyWan,video,top,5s,0.5,0.6,0.72,1.1
 magi2,MAGI-2,video,top,5s,0.44,0.53,0.64,0.97
