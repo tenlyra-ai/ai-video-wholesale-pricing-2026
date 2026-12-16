@@ -6,7 +6,7 @@
 3. Add to Claude Code / Cursor / Codex / ChatGPT MCP config.
 4. Before every paid generation, the MCP server exposes `quote` so your agent always displays the exact cost before spending credits.
 
-> **Fair-Use Note:** Direct Web/App studio generations inside the $9 Wholesale Club use wholesale pricing (`API + 20%` up to `$25/mo`, Agency `$150/mo`). Automated batch API/MCP runs bill transparently at retail PAYG (`API x 2.2`) to prevent bot-farm reseller abuse while keeping creator studio prices unbeatable.
+> **Fair-Use Note:** Direct Web/App studio generations inside the $9 Wholesale Club use wholesale pricing (60–80% off retail, up to `$25/mo`, Agency `$150/mo`). Automated batch API/MCP runs bill transparently at retail PAYG (`API x 2.2`) to prevent bot-farm reseller abuse while keeping creator studio prices unbeatable.
 
 ## 2. Live Wholesale Price Feed for n8n / Make / Dashboards
 Fetch live auto-synced pricing for all 58 models (JSON, no auth required):

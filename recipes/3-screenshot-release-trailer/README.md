@@ -3,8 +3,8 @@
 Turn 3 static screenshots of your open-source project or SaaS into a smooth 15-second launch trailer with custom stereo soundtrack — ready to embed in your GitHub README, Product Hunt page, or Show HN post.
 
 ## Total Wholesale Cost (aiboom Club)
-- 3 x 5-second animated UI camera pans on **Vivix W1.2 (720p)**: `3 x $0.060 = $0.180` (or 1080p HD: `3 x $0.12 = $0.36`)
-- 1 x custom 2-track soundtrack on **Suno V6**: `$0.072`
+- 3 x 5-second animated UI camera pans on **Vivix W1.2 (720p)**: `3 x $0.068 = $0.204` (or 1080p HD: `3 x $0.135 = $0.405`)
+- 1 x custom 2-track soundtrack on **Suno V6**: `$0.081`
 - Assembly + auto-captions in **aiboom 4-Track Video Assembler**: `$0.00` (included)
 - **Grand total: ~$0.25** (or **$0** using your 45 free trial credits after verified sign-in at [aiboom.ai](https://aiboom.ai/)).
 

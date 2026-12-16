@@ -23,20 +23,20 @@ All `aiboom.ai` channels share **one eternal USD wallet** (`$15 / $30 / $50 / $1
 
 | Channel | Pricing Formula | Monthly Cap | Notes |
 |---|---|---|---|
-| **Web Studio — Wholesale Club** (`$9/mo` or `$69/yr`) | **`API + 20%`** (`0%` markup) | `$25/mo` wholesale volume (`$150/mo` on Agency `$49/mo` / `$390/yr`) | Interactive web studio + 150-lesson Academy + 4-track editor + `@Avatars`. Seamless retail overflow above cap. |
+| **Web Studio — Wholesale Club** (`$9/mo` or `$69/yr`) | **Wholesale Club** (60–80% off retail) | `$25/mo` wholesale volume (`$150/mo` on Agency `$49/mo` / `$390/yr`) | Interactive web studio + 150-lesson Academy + 4-track editor + `@Avatars`. Seamless retail overflow above cap. |
 | **Mobile App IAP** (Android / iOS) | `API × 1.45` | Same tier caps | Covers App Store / Play Store billing fees. |
 | **Automated MCP / n8n / Make Runs** | **Retail PAYG (`API × 2.2`)** | Wallet balance + fair rate limits | Transparently billed at retail so bot farms cannot abuse creator wholesale rates. |
 
 ### Reference Per-Run Costs (Live USD — Verified `aiboom.ai/prices.json`)
 
-| Model ID | Engine | Unit | Direct API | Web Club (`API + 20%`) | Automated MCP / Retail (`×2.2`) |
+| Model ID | Engine | Unit | Direct API | Web Club (Wholesale) | Automated MCP / Retail (`×2.2`) |
 |---|---|---|---:|---:|---:|
-| `nano_banana_3` | Nano Banana 3 | 1 × 2K image | `$0.063` | **`$0.076`** | `$0.14` |
-| `vivix_w12` | Vivix W1.2 (720p) | 5s video | `$0.050` | **`$0.060`** | `$0.11` |
+| `nano_banana_3` | Nano Banana 3 | 1 × 2K image | `$0.063` | **`$0.085`** | `$0.14` |
+| `vivix_w12` | Vivix W1.2 (720p) | 5s video | `$0.050` | **`$0.068`** | `$0.11` |
 | `vivix_w12` | Vivix W1.2 (1080p) | 5s video | `$0.100` | **`$0.12`** | `$0.22` |
-| `kling45` | Kling 4.5 Preview (480p) | 5s video (3–45s) | `$0.25` | **`$0.29`** | `$0.54` |
-| `kling45` | Kling 4.5 Preview (1080p) | 5s video (3–45s) | `$0.98` | **`$1.18`** | `$2.16` |
-| `suno-v6` | Suno V6 | 2 full tracks | `$0.060` | **`$0.072`** | `$0.13` |
+| `kling45` | Kling 4.5 Preview (480p) | 5s video (3–45s) | `$0.25` | **`$0.33`** | `$0.54` |
+| `kling45` | Kling 4.5 Preview (1080p) | 5s video (3–45s) | `$0.98` | **`$1.33`** | `$2.16` |
+| `suno-v6` | Suno V6 | 2 full tracks | `$0.068` | **`$0.081`** | `$0.13` |
 
 > **45 free starter credits:** Verified sign-ins (Google, Apple ID, Telegram, or phone) receive 45 starter credits once per person/device — enough to run a live end-to-end test before topping up.
 
