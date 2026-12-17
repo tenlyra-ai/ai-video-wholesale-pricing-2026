@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-16",
-  "total_models": 59,
+  "updated_at": "2026-12-17",
+  "total_models": 62,
   "counts": {
-    "video": 29,
-    "photo": 27,
+    "video": 31,
+    "photo": 28,
     "audioTools": 3
   },
   "pricing_model": "Wholesale Club ($9/mo or $69/yr, 60-80% off retail subscriptions)",
@@ -63,6 +63,62 @@
           "api_cost_usd": 0.985,
           "club_web_usd": 1.32975,
           "retail_payg_usd": 2.167
+        }
+      ]
+    },
+    {
+      "id": "muse_video_2",
+      "name": "Muse Video 2.0",
+      "category": "video",
+      "tier": "top",
+      "unit": "5s",
+      "api_cost_usd": 0.4,
+      "club_web_usd": 0.54,
+      "club_iap_usd": 0.58,
+      "retail_payg_usd": 0.88,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.4,
+          "club_web_usd": 0.54,
+          "retail_payg_usd": 0.88
+        }
+      ]
+    },
+    {
+      "id": "pixverse7",
+      "name": "PixVerse V7",
+      "category": "video",
+      "tier": "top",
+      "unit": "5s",
+      "api_cost_usd": 0.355,
+      "club_web_usd": 0.47925,
+      "club_iap_usd": 0.51,
+      "retail_payg_usd": 0.781,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.18,
+          "club_web_usd": 0.243,
+          "retail_payg_usd": 0.396
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.355,
+          "club_web_usd": 0.47925,
+          "retail_payg_usd": 0.781
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 0.71,
+          "club_web_usd": 0.9585,
+          "retail_payg_usd": 1.562
+        },
+        {
+          "resolution": "2k",
+          "api_cost_usd": 1.33,
+          "club_web_usd": 1.7955,
+          "retail_payg_usd": 2.926
         }
       ]
     },
@@ -718,6 +774,17 @@
       "club_web_usd": 0.042525,
       "club_iap_usd": 0.046,
       "retail_payg_usd": 0.0693
+    },
+    {
+      "id": "muse_image_2",
+      "name": "Muse Image 2.0",
+      "category": "photo",
+      "tier": "value",
+      "unit": "1 image",
+      "api_cost_usd": 0.01,
+      "club_web_usd": 0.0135,
+      "club_iap_usd": 0.014,
+      "retail_payg_usd": 0.022
     },
     {
       "id": "flux2_pro",

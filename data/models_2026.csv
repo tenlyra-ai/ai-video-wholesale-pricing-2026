@@ -1,6 +1,8 @@
 id,name,category,tier,unit,api_usd,wholesale_web_usd,wholesale_iap_usd,retail_payg_usd
 vivix_w12,Vivix W1.2,video,top,5s,0.05,0.0675,0.072,0.11
 kling45,Kling 4.5 Preview,video,top,5s,0.245,0.33075,0.36,0.539
+muse_video_2,Muse Video 2.0,video,top,5s,0.4,0.54,0.58,0.88
+pixverse7,PixVerse V7,video,top,5s,0.355,0.47925,0.51,0.781
 happywan,HappyWan,video,top,5s,0.5,0.675,0.72,1.1
 magi2,MAGI-2,video,top,5s,0.44,0.594,0.64,0.968
 seedance25,Seedance 2.5,video,top,5s,1.575,2.12625,2.28,3.465
@@ -32,6 +34,7 @@ nano_banana_3,Nano Banana 3,photo,top,1 image,0.063,0.08505,0.091,0.1386
 nano_banana_pro,Nano Banana Pro,photo,top,1 image,0.09,0.1215,0.13,0.198
 gpt_image_15,GPT Image 1.5,photo,top,1 image,0.11,0.1485,0.16,0.242
 seedream_55,Seedream 5.5,photo,value,1 image,0.0315,0.042525,0.046,0.0693
+muse_image_2,Muse Image 2.0,photo,value,1 image,0.01,0.0135,0.014,0.022
 flux2_pro,FLUX 2 Pro,photo,value,1 image,0.035,0.04725,0.051,0.077
 flux31,FLUX 3.1,photo,premium,1 image,0.06,0.081,0.087,0.132
 flux_kontext_max,FLUX Kontext Max,photo,premium,1 image,0.05,0.0675,0.072,0.11

@@ -1,12 +1,12 @@
-# AI Video, Photo & Music Wholesale Pricing Benchmark (2026 · 59 Models)
+# AI Video, Photo & Music Wholesale Pricing Benchmark (2026 · 62 Models)
 
-![Live Models](https://img.shields.io/badge/Live_Models-59-059669?style=flat-square)
-![Verified Sync](https://img.shields.io/badge/Verified_Sync-2026--12--16-2563EB?style=flat-square)
+![Live Models](https://img.shields.io/badge/Live_Models-62-059669?style=flat-square)
+![Verified Sync](https://img.shields.io/badge/Verified_Sync-2026--12--17-2563EB?style=flat-square)
 ![Wholesale Club](https://img.shields.io/badge/Wholesale_Club-60--80%25_Off_Retail-0F172A?style=flat-square)
 
-Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/catalog`](https://aiboom.ai/api/v2/wholesale/catalog), comparing **direct provider API costs**, **aiboom Wholesale Club rates (60–80% cheaper than Higgsfield & Runway)**, and **2026 retail subscription pricing** across **59 live generative AI models** (29 Video, 27 Photo, 3 Audio & Tools).
+Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/catalog`](https://aiboom.ai/api/v2/wholesale/catalog), comparing **direct provider API costs**, **aiboom Wholesale Club rates (60–80% cheaper than Higgsfield & Runway)**, and **2026 retail subscription pricing** across **62 live generative AI models** (31 Video, 28 Photo, 3 Audio & Tools).
 
-- **Last Verified Live API Sync:** `2026-12-16` (automated daily sync)
+- **Last Verified Live API Sync:** `2026-12-17` (automated daily sync)
 - **Live interactive calculator & full catalog:** [aiboom.ai](https://aiboom.ai/)
 - **Free Cost Calculator:** [aiboom.ai/calculator](https://aiboom.ai/calculator)
 - **Open Margin & live rates:** [aiboom.ai/open](https://aiboom.ai/open)
@@ -15,7 +15,7 @@ Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/ca
 
 ---
 
-> **Highlight — Kling 4.5 Preview (`fal.ai`, `3-45s` single pass + 26-language native lipsync):** Live in the 59-model wholesale catalog at **480p Draft `$0.33/5s` Club** · **1080p Cinema `$1.33/5s` Club**. Full benchmark: https://aiboom.ai/blog/kling-4-5-preview-wholesale-price-45s-benchmark/
+> **Highlight — Kling 4.5 Preview (`fal.ai`, `3-45s` single pass + 26-language native lipsync):** Live in the 62-model wholesale catalog at **480p Draft `$0.33/5s` Club** · **1080p Cinema `$1.33/5s` Club**. Full benchmark: https://aiboom.ai/blog/kling-4-5-preview-wholesale-price-45s-benchmark/
 
 ## Retail Subscriptions vs Wholesale Club (2026 USD)
 
@@ -31,12 +31,14 @@ Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/ca
 
 ---
 
-## All 29 Live Video Models (USD)
+## All 31 Live Video Models (USD)
 
 | Model | Unit | Direct API | Wholesale Club (Web) | Retail PAYG |
 |---|---|---:|---:|---:|
 | Vivix W1.2 | 5s | $0.050 | **$0.068** | $0.11 |
 | Kling 4.5 Preview | 5s | $0.25 | **$0.33** | $0.54 |
+| Muse Video 2.0 | 5s | $0.40 | **$0.54** | $0.88 |
+| PixVerse V7 | 5s | $0.36 | **$0.48** | $0.78 |
 | HappyWan | 5s | $0.50 | **$0.68** | $1.10 |
 | MAGI-2 | 5s | $0.44 | **$0.59** | $0.97 |
 | Seedance 2.5 | 5s | $1.58 | **$2.13** | $3.47 |
@@ -65,7 +67,7 @@ Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/ca
 | Grok Imagine Video | 6s | $0.14 | **$0.18** | $0.30 |
 | Veo 3.1 Lite | 8s | $0.15 | **$0.20** | $0.33 |
 
-## All 27 Live Photo Models (USD)
+## All 28 Live Photo Models (USD)
 
 | Model | Unit | Direct API | Wholesale Club (Web) | Retail PAYG |
 |---|---|---:|---:|---:|
@@ -73,6 +75,7 @@ Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/ca
 | Nano Banana Pro | 1 image | $0.090 | **$0.12** | $0.20 |
 | GPT Image 1.5 | 1 image | $0.11 | **$0.15** | $0.24 |
 | Seedream 5.5 | 1 image | $0.032 | **$0.043** | $0.069 |
+| Muse Image 2.0 | 1 image | $0.010 | **$0.013** | $0.022 |
 | FLUX 2 Pro | 1 image | $0.035 | **$0.047** | $0.077 |
 | FLUX 3.1 | 1 image | $0.060 | **$0.081** | $0.13 |
 | FLUX Kontext Max | 1 image | $0.050 | **$0.068** | $0.11 |
