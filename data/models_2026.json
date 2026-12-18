@@ -1,8 +1,8 @@
 {
   "updated_at": "2026-12-18",
-  "total_models": 65,
+  "total_models": 67,
   "counts": {
-    "video": 34,
+    "video": 36,
     "photo": 28,
     "audioTools": 3
   },
@@ -10,6 +10,62 @@
   "source": "https://aiboom.ai/open",
   "api_endpoint": "https://aiboom.ai/api/v2/wholesale/catalog",
   "models": [
+    {
+      "id": "seedance26",
+      "name": "Seedance 2.6",
+      "category": "video",
+      "tier": "top",
+      "unit": "5s",
+      "api_cost_usd": 1.9,
+      "club_web_usd": 2.565,
+      "club_iap_usd": 2.75,
+      "retail_payg_usd": 4.18,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 1.9,
+          "club_web_usd": 2.565,
+          "retail_payg_usd": 4.18
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 4.75,
+          "club_web_usd": 6.4125,
+          "retail_payg_usd": 10.45
+        },
+        {
+          "resolution": "4k",
+          "api_cost_usd": 7.6,
+          "club_web_usd": 10.26,
+          "retail_payg_usd": 16.72
+        }
+      ]
+    },
+    {
+      "id": "seedance26_flash",
+      "name": "Seedance 2.6 Flash",
+      "category": "video",
+      "tier": "top",
+      "unit": "5s",
+      "api_cost_usd": 0.8,
+      "club_web_usd": 1.08,
+      "club_iap_usd": 1.16,
+      "retail_payg_usd": 1.76,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.8,
+          "club_web_usd": 1.08,
+          "retail_payg_usd": 1.76
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 1.6,
+          "club_web_usd": 2.16,
+          "retail_payg_usd": 3.52
+        }
+      ]
+    },
     {
       "id": "vivix_w12",
       "name": "Vivix W1.2",

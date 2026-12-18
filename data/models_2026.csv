@@ -1,4 +1,6 @@
 id,name,category,tier,unit,api_usd,wholesale_web_usd,wholesale_iap_usd,retail_payg_usd
+seedance26,Seedance 2.6,video,top,5s,1.9,2.565,2.75,4.18
+seedance26_flash,Seedance 2.6 Flash,video,top,5s,0.8,1.08,1.16,1.76
 vivix_w12,Vivix W1.2,video,top,5s,0.05,0.0675,0.072,0.11
 kling45,Kling 4.5 Preview,video,top,5s,0.245,0.33075,0.36,0.539
 muse_video_2,Muse Video 2.0,video,top,5s,0.15,0.2025,0.22,0.33
