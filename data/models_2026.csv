@@ -3,6 +3,7 @@ vivix_w12,Vivix W1.2,video,top,5s,0.05,0.0675,0.072,0.11
 kling45,Kling 4.5 Preview,video,top,5s,0.245,0.33075,0.36,0.539
 muse_video_2,Muse Video 2.0,video,top,5s,0.4,0.54,0.58,0.88
 pixverse7,PixVerse V7,video,top,5s,0.355,0.47925,0.51,0.781
+happywan_prime,HappyWan Prime 4K,video,top,5s,1.4,1.89,2.03,3.08
 happywan,HappyWan,video,top,5s,0.5,0.675,0.72,1.1
 magi2,MAGI-2,video,top,5s,0.44,0.594,0.64,0.968
 seedance25,Seedance 2.5,video,top,5s,1.575,2.12625,2.28,3.465
@@ -22,6 +23,8 @@ seedance20_mini,Seedance 2.0 Mini,video,value,5s,0.205,0.27675,0.3,0.451
 seedance10_pro,Seedance 1.0 Pro,video,premium,5s,0.35,0.4725,0.51,0.77
 wan26,Wan 2.6,video,premium,5s,0.35,0.4725,0.51,0.77
 ltx25_pro,LTX 2.5 Pro,video,premium,6s,0.432,0.5832,0.63,0.9504
+ltx25_reframe,LTX 2.5 Reframe,video,premium,5s,0.5,0.675,0.72,1.1
+ltx23_distilled,LTX-2.3 Distilled,video,premium,5s,0.135,0.18225,0.2,0.297
 kling26,Kling 2.6,video,premium,5s,0.315,0.42525,0.46,0.693
 kling25_turbo,Kling 2.5 Turbo Pro,video,premium,5s,0.315,0.42525,0.46,0.693
 wan25,Wan 2.5,video,premium,5s,0.3,0.405,0.43,0.66

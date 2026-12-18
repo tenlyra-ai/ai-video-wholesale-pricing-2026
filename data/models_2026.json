@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-17",
-  "total_models": 62,
+  "updated_at": "2026-12-18",
+  "total_models": 65,
   "counts": {
-    "video": 31,
+    "video": 34,
     "photo": 28,
     "audioTools": 3
   },
@@ -119,6 +119,43 @@
           "api_cost_usd": 1.33,
           "club_web_usd": 1.7955,
           "retail_payg_usd": 2.926
+        }
+      ]
+    },
+    {
+      "id": "happywan_prime",
+      "name": "HappyWan Prime 4K",
+      "category": "video",
+      "tier": "top",
+      "unit": "5s",
+      "api_cost_usd": 1.4,
+      "club_web_usd": 1.89,
+      "club_iap_usd": 2.03,
+      "retail_payg_usd": 3.08,
+      "resolutions": [
+        {
+          "resolution": "480p",
+          "api_cost_usd": 0.34,
+          "club_web_usd": 0.459,
+          "retail_payg_usd": 0.748
+        },
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.7,
+          "club_web_usd": 0.945,
+          "retail_payg_usd": 1.54
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 1.4,
+          "club_web_usd": 1.89,
+          "retail_payg_usd": 3.08
+        },
+        {
+          "resolution": "4k",
+          "api_cost_usd": 2.55,
+          "club_web_usd": 3.4425,
+          "retail_payg_usd": 5.61
         }
       ]
     },
@@ -576,6 +613,50 @@
           "api_cost_usd": 0.432,
           "club_web_usd": 0.5832,
           "retail_payg_usd": 0.9504
+        }
+      ]
+    },
+    {
+      "id": "ltx25_reframe",
+      "name": "LTX 2.5 Reframe",
+      "category": "video",
+      "tier": "premium",
+      "unit": "5s",
+      "api_cost_usd": 0.5,
+      "club_web_usd": 0.675,
+      "club_iap_usd": 0.72,
+      "retail_payg_usd": 1.1,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.5,
+          "club_web_usd": 0.675,
+          "retail_payg_usd": 1.1
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 1,
+          "club_web_usd": 1.35,
+          "retail_payg_usd": 2.2
+        }
+      ]
+    },
+    {
+      "id": "ltx23_distilled",
+      "name": "LTX-2.3 Distilled",
+      "category": "video",
+      "tier": "premium",
+      "unit": "5s",
+      "api_cost_usd": 0.135,
+      "club_web_usd": 0.18225,
+      "club_iap_usd": 0.2,
+      "retail_payg_usd": 0.297,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.135,
+          "club_web_usd": 0.18225,
+          "retail_payg_usd": 0.297
         }
       ]
     },
