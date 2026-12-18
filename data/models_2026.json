@@ -72,16 +72,16 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_cost_usd": 0.4,
-      "club_web_usd": 0.54,
-      "club_iap_usd": 0.58,
-      "retail_payg_usd": 0.88,
+      "api_cost_usd": 0.15,
+      "club_web_usd": 0.2025,
+      "club_iap_usd": 0.22,
+      "retail_payg_usd": 0.33,
       "resolutions": [
         {
           "resolution": "720p",
-          "api_cost_usd": 0.4,
-          "club_web_usd": 0.54,
-          "retail_payg_usd": 0.88
+          "api_cost_usd": 0.15,
+          "club_web_usd": 0.2025,
+          "retail_payg_usd": 0.33
         }
       ]
     },

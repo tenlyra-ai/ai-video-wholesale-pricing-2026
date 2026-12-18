@@ -37,7 +37,7 @@ Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/ca
 |---|---|---:|---:|---:|
 | Vivix W1.2 | 5s | $0.050 | **$0.068** | $0.11 |
 | Kling 4.5 Preview | 5s | $0.25 | **$0.33** | $0.54 |
-| Muse Video 2.0 | 5s | $0.40 | **$0.54** | $0.88 |
+| Muse Video 2.0 | 5s | $0.15 | **$0.20** | $0.33 |
 | PixVerse V7 | 5s | $0.36 | **$0.48** | $0.78 |
 | HappyWan Prime 4K | 5s | $1.40 | **$1.89** | $3.08 |
 | HappyWan | 5s | $0.50 | **$0.68** | $1.10 |
