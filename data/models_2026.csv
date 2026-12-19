@@ -26,6 +26,10 @@ seedance10_pro,Seedance 1.0 Pro,video,premium,5s,0.35,0.4725,0.51,0.77
 wan26,Wan 2.6,video,premium,5s,0.35,0.4725,0.51,0.77
 ltx25_pro,LTX 2.5 Pro,video,premium,6s,0.432,0.5832,0.63,0.9504
 ltx25_reframe,LTX 2.5 Reframe,video,premium,5s,0.5,0.675,0.72,1.1
+seedance26_motion,Seedance 2.6 Motion Control,video,premium,5s,2.3,3.105,3.33,5.06
+seedance26_flash_motion,Seedance 2.6 Flash Motion Control,video,premium,5s,0.95,1.2825,1.38,2.09
+seedance26_edit,Seedance 2.6 Video Edit,video,premium,5s,2.3,3.105,3.33,5.06
+seedance26_flash_edit,Seedance 2.6 Flash Video Edit,video,premium,5s,0.95,1.2825,1.38,2.09
 ltx23_distilled,LTX-2.3 Distilled,video,premium,5s,0.135,0.18225,0.2,0.297
 kling26,Kling 2.6,video,premium,5s,0.315,0.42525,0.46,0.693
 kling25_turbo,Kling 2.5 Turbo Pro,video,premium,5s,0.315,0.42525,0.46,0.693
@@ -39,6 +43,7 @@ nano_banana_3,Nano Banana 3,photo,top,1 image,0.063,0.08505,0.091,0.1386
 nano_banana_pro,Nano Banana Pro,photo,top,1 image,0.09,0.1215,0.13,0.198
 gpt_image_15,GPT Image 1.5,photo,top,1 image,0.11,0.1485,0.16,0.242
 seedream_55,Seedream 5.5,photo,value,1 image,0.0315,0.042525,0.046,0.0693
+ideogram_46_dev,Ideogram 4.6 Dev,photo,top,1 image,0.025,0.03375,0.036,0.055
 muse_image_2,Muse Image 2.0,photo,value,1 image,0.01,0.0135,0.014,0.022
 flux2_pro,FLUX 2 Pro,photo,value,1 image,0.035,0.04725,0.051,0.077
 flux31,FLUX 3.1,photo,premium,1 image,0.06,0.081,0.087,0.132

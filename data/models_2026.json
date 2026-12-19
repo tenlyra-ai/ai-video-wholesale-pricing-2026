@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-18",
-  "total_models": 67,
+  "updated_at": "2026-12-19",
+  "total_models": 72,
   "counts": {
-    "video": 36,
-    "photo": 28,
+    "video": 40,
+    "photo": 29,
     "audioTools": 3
   },
   "pricing_model": "Wholesale Club ($9/mo or $69/yr, 60-80% off retail subscriptions)",
@@ -698,6 +698,112 @@
       ]
     },
     {
+      "id": "seedance26_motion",
+      "name": "Seedance 2.6 Motion Control",
+      "category": "video",
+      "tier": "premium",
+      "unit": "5s",
+      "api_cost_usd": 2.3,
+      "club_web_usd": 3.105,
+      "club_iap_usd": 3.33,
+      "retail_payg_usd": 5.06,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 2.3,
+          "club_web_usd": 3.105,
+          "retail_payg_usd": 5.06
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 5.75,
+          "club_web_usd": 7.7625,
+          "retail_payg_usd": 12.65
+        }
+      ]
+    },
+    {
+      "id": "seedance26_flash_motion",
+      "name": "Seedance 2.6 Flash Motion Control",
+      "category": "video",
+      "tier": "premium",
+      "unit": "5s",
+      "api_cost_usd": 0.95,
+      "club_web_usd": 1.2825,
+      "club_iap_usd": 1.38,
+      "retail_payg_usd": 2.09,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.95,
+          "club_web_usd": 1.2825,
+          "retail_payg_usd": 2.09
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 1.9,
+          "club_web_usd": 2.565,
+          "retail_payg_usd": 4.18
+        }
+      ]
+    },
+    {
+      "id": "seedance26_edit",
+      "name": "Seedance 2.6 Video Edit",
+      "category": "video",
+      "tier": "premium",
+      "unit": "5s",
+      "api_cost_usd": 2.3,
+      "club_web_usd": 3.105,
+      "club_iap_usd": 3.33,
+      "retail_payg_usd": 5.06,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 2.3,
+          "club_web_usd": 3.105,
+          "retail_payg_usd": 5.06
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 5.75,
+          "club_web_usd": 7.7625,
+          "retail_payg_usd": 12.65
+        },
+        {
+          "resolution": "4k",
+          "api_cost_usd": 9.2,
+          "club_web_usd": 12.42,
+          "retail_payg_usd": 20.24
+        }
+      ]
+    },
+    {
+      "id": "seedance26_flash_edit",
+      "name": "Seedance 2.6 Flash Video Edit",
+      "category": "video",
+      "tier": "premium",
+      "unit": "5s",
+      "api_cost_usd": 0.95,
+      "club_web_usd": 1.2825,
+      "club_iap_usd": 1.38,
+      "retail_payg_usd": 2.09,
+      "resolutions": [
+        {
+          "resolution": "720p",
+          "api_cost_usd": 0.95,
+          "club_web_usd": 1.2825,
+          "retail_payg_usd": 2.09
+        },
+        {
+          "resolution": "1080p",
+          "api_cost_usd": 1.9,
+          "club_web_usd": 2.565,
+          "retail_payg_usd": 4.18
+        }
+      ]
+    },
+    {
       "id": "ltx23_distilled",
       "name": "LTX-2.3 Distilled",
       "category": "video",
@@ -911,6 +1017,31 @@
       "club_web_usd": 0.042525,
       "club_iap_usd": 0.046,
       "retail_payg_usd": 0.0693
+    },
+    {
+      "id": "ideogram_46_dev",
+      "name": "Ideogram 4.6 Dev",
+      "category": "photo",
+      "tier": "top",
+      "unit": "1 image",
+      "api_cost_usd": 0.025,
+      "club_web_usd": 0.03375,
+      "club_iap_usd": 0.036,
+      "retail_payg_usd": 0.055,
+      "resolutions": [
+        {
+          "resolution": "2k",
+          "api_cost_usd": 0.025,
+          "club_web_usd": 0.03375,
+          "retail_payg_usd": 0.055
+        },
+        {
+          "resolution": "4k",
+          "api_cost_usd": 0.05,
+          "club_web_usd": 0.0675,
+          "retail_payg_usd": 0.11
+        }
+      ]
     },
     {
       "id": "muse_image_2",
