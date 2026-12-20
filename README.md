@@ -1,12 +1,12 @@
 # AI Video, Photo & Music Wholesale Pricing Benchmark (2026 · 72 Models)
 
 ![Live Models](https://img.shields.io/badge/Live_Models-72-059669?style=flat-square)
-![Verified Sync](https://img.shields.io/badge/Verified_Sync-2026--12--19-2563EB?style=flat-square)
+![Verified Sync](https://img.shields.io/badge/Verified_Sync-2026--12--20-2563EB?style=flat-square)
 ![Wholesale Club](https://img.shields.io/badge/Wholesale_Club-60--80%25_Off_Retail-0F172A?style=flat-square)
 
 Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/catalog`](https://aiboom.ai/api/v2/wholesale/catalog), comparing **direct provider API costs**, **aiboom Wholesale Club rates (60–80% cheaper than Higgsfield & Runway)**, and **2026 retail subscription pricing** across **72 live generative AI models** (40 Video, 29 Photo, 3 Audio & Tools).
 
-- **Last Verified Live API Sync:** `2026-12-19` (automated daily sync)
+- **Last Verified Live API Sync:** `2026-12-20` (automated daily sync)
 - **Live interactive calculator & full catalog:** [aiboom.ai](https://aiboom.ai/)
 - **Free Cost Calculator:** [aiboom.ai/calculator](https://aiboom.ai/calculator)
 - **Open Margin & live rates:** [aiboom.ai/open](https://aiboom.ai/open)
