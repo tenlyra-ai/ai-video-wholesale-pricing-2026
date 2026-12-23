@@ -1,12 +1,12 @@
 # AI Video, Photo & Music Wholesale Pricing Benchmark (2026 · 72 Models)
 
 ![Live Models](https://img.shields.io/badge/Live_Models-72-059669?style=flat-square)
-![Verified Sync](https://img.shields.io/badge/Verified_Sync-2026--12--22-2563EB?style=flat-square)
+![Verified Sync](https://img.shields.io/badge/Verified_Sync-2026--12--23-2563EB?style=flat-square)
 ![Wholesale Club](https://img.shields.io/badge/Wholesale_Club-60--80%25_Off_Retail-0F172A?style=flat-square)
 
 Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/catalog`](https://aiboom.ai/api/v2/wholesale/catalog), comparing **direct provider API costs**, **aiboom Wholesale Club rates (60–80% cheaper than Higgsfield & Runway)**, and **2026 retail subscription pricing** across **72 live generative AI models** (40 Video, 29 Photo, 3 Audio & Tools).
 
-- **Last Verified Live API Sync:** `2026-12-22` (automated daily sync)
+- **Last Verified Live API Sync:** `2026-12-23` (automated daily sync)
 - **Live interactive calculator & full catalog:** [aiboom.ai](https://aiboom.ai/)
 - **Free Cost Calculator:** [aiboom.ai/calculator](https://aiboom.ai/calculator)
 - **Open Margin & live rates:** [aiboom.ai/open](https://aiboom.ai/open)
@@ -35,8 +35,8 @@ Open, machine-readable dataset synced daily from [`aiboom.ai/api/v2/wholesale/ca
 
 | Model | Unit | Direct API | Wholesale Club (Web) | Retail PAYG |
 |---|---|---:|---:|---:|
-| Seedance 2.6 | 5s | $1.90 | **$2.56** | $4.18 |
-| Seedance 2.6 Flash | 5s | $0.80 | **$1.08** | $1.76 |
+| Seedance 2.6 | 5s | $1.27 | **$1.72** | $2.80 |
+| Seedance 2.6 Flash | 5s | $0.51 | **$0.69** | $1.13 |
 | Vivix W1.2 | 5s | $0.050 | **$0.068** | $0.11 |
 | Kling 4.5 Preview | 5s | $0.25 | **$0.33** | $0.54 |
 | Muse Video 2.0 | 5s | $0.40 | **$0.54** | $0.88 |
