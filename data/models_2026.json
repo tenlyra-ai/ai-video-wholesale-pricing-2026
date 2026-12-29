@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "total_models": 72,
   "counts": {
     "video": 40,
@@ -17,27 +17,27 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 1.27415,
-      "club_web_usd": 1.720103,
+      "club_web_usd": 1.807692,
       "club_iap_usd": 1.85,
-      "retail_payg_usd": 2.80313,
+      "retail_payg_usd": 1.807692,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 1.27415,
-          "club_web_usd": 1.720103,
-          "retail_payg_usd": 2.80313
+          "club_web_usd": 1.807692,
+          "retail_payg_usd": 1.807692
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 3.1363,
-          "club_web_usd": 4.234005,
-          "retail_payg_usd": 6.89986
+          "club_web_usd": 4.403846,
+          "retail_payg_usd": 4.403846
         },
         {
           "resolution": "4k",
           "api_cost_usd": 5.0965,
-          "club_web_usd": 6.880275,
-          "retail_payg_usd": 11.2123
+          "club_web_usd": 7.173076,
+          "retail_payg_usd": 7.173076
         }
       ]
     },
@@ -48,21 +48,21 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 0.51185,
-      "club_web_usd": 0.690998,
+      "club_web_usd": 0.730769,
       "club_iap_usd": 0.74,
-      "retail_payg_usd": 1.12607,
+      "retail_payg_usd": 0.730769,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.51185,
-          "club_web_usd": 0.690998,
-          "retail_payg_usd": 1.12607
+          "club_web_usd": 0.730769,
+          "retail_payg_usd": 0.730769
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 1.0291,
-          "club_web_usd": 1.389285,
-          "retail_payg_usd": 2.26402
+          "club_web_usd": 1.461538,
+          "retail_payg_usd": 1.461538
         }
       ]
     },
@@ -73,27 +73,27 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 0.05,
-      "club_web_usd": 0.0675,
+      "club_web_usd": 0.076923,
       "club_iap_usd": 0.072,
-      "retail_payg_usd": 0.11,
+      "retail_payg_usd": 0.076923,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.05,
-          "club_web_usd": 0.0675,
-          "retail_payg_usd": 0.11
+          "club_web_usd": 0.076923,
+          "retail_payg_usd": 0.076923
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 0.1,
-          "club_web_usd": 0.135,
-          "retail_payg_usd": 0.22
+          "club_web_usd": 0.153846,
+          "retail_payg_usd": 0.153846
         },
         {
           "resolution": "2k",
           "api_cost_usd": 0.15,
-          "club_web_usd": 0.2025,
-          "retail_payg_usd": 0.33
+          "club_web_usd": 0.211538,
+          "retail_payg_usd": 0.211538
         }
       ]
     },
@@ -103,22 +103,22 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_cost_usd": 0.245,
-      "club_web_usd": 0.33075,
-      "club_iap_usd": 0.36,
-      "retail_payg_usd": 0.539,
+      "api_cost_usd": 0.33,
+      "club_web_usd": 0.480769,
+      "club_iap_usd": 0.48,
+      "retail_payg_usd": 0.480769,
       "resolutions": [
         {
           "resolution": "480p",
-          "api_cost_usd": 0.245,
-          "club_web_usd": 0.33075,
-          "retail_payg_usd": 0.539
+          "api_cost_usd": 0.33,
+          "club_web_usd": 0.480769,
+          "retail_payg_usd": 0.480769
         },
         {
           "resolution": "1080p",
-          "api_cost_usd": 0.985,
-          "club_web_usd": 1.32975,
-          "retail_payg_usd": 2.167
+          "api_cost_usd": 1.23,
+          "club_web_usd": 1.730769,
+          "retail_payg_usd": 1.730769
         }
       ]
     },
@@ -129,15 +129,15 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 0.4,
-      "club_web_usd": 0.54,
+      "club_web_usd": 0.576923,
       "club_iap_usd": 0.58,
-      "retail_payg_usd": 0.88,
+      "retail_payg_usd": 0.576923,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.4,
-          "club_web_usd": 0.54,
-          "retail_payg_usd": 0.88
+          "club_web_usd": 0.576923,
+          "retail_payg_usd": 0.576923
         }
       ]
     },
@@ -148,33 +148,33 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 0.355,
-      "club_web_usd": 0.47925,
+      "club_web_usd": 0.5,
       "club_iap_usd": 0.51,
-      "retail_payg_usd": 0.781,
+      "retail_payg_usd": 0.5,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.18,
-          "club_web_usd": 0.243,
-          "retail_payg_usd": 0.396
+          "club_web_usd": 0.26923,
+          "retail_payg_usd": 0.26923
         },
         {
           "resolution": "720p",
           "api_cost_usd": 0.355,
-          "club_web_usd": 0.47925,
-          "retail_payg_usd": 0.781
+          "club_web_usd": 0.5,
+          "retail_payg_usd": 0.5
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 0.71,
-          "club_web_usd": 0.9585,
-          "retail_payg_usd": 1.562
+          "club_web_usd": 1.0,
+          "retail_payg_usd": 1
         },
         {
           "resolution": "2k",
           "api_cost_usd": 1.33,
-          "club_web_usd": 1.7955,
-          "retail_payg_usd": 2.926
+          "club_web_usd": 1.884615,
+          "retail_payg_usd": 1.884615
         }
       ]
     },
@@ -185,33 +185,33 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 1.4,
-      "club_web_usd": 1.89,
+      "club_web_usd": 1.980769,
       "club_iap_usd": 2.03,
-      "retail_payg_usd": 3.08,
+      "retail_payg_usd": 1.980769,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.34,
-          "club_web_usd": 0.459,
-          "retail_payg_usd": 0.748
+          "club_web_usd": 0.480769,
+          "retail_payg_usd": 0.480769
         },
         {
           "resolution": "720p",
           "api_cost_usd": 0.7,
-          "club_web_usd": 0.945,
-          "retail_payg_usd": 1.54
+          "club_web_usd": 1.0,
+          "retail_payg_usd": 1
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 1.4,
-          "club_web_usd": 1.89,
-          "retail_payg_usd": 3.08
+          "club_web_usd": 1.980769,
+          "retail_payg_usd": 1.980769
         },
         {
           "resolution": "4k",
           "api_cost_usd": 2.55,
-          "club_web_usd": 3.4425,
-          "retail_payg_usd": 5.61
+          "club_web_usd": 3.596153,
+          "retail_payg_usd": 3.596153
         }
       ]
     },
@@ -222,27 +222,27 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 0.5,
-      "club_web_usd": 0.675,
+      "club_web_usd": 0.711538,
       "club_iap_usd": 0.72,
-      "retail_payg_usd": 1.1,
+      "retail_payg_usd": 0.711538,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.25,
-          "club_web_usd": 0.3375,
-          "retail_payg_usd": 0.55
+          "club_web_usd": 0.365384,
+          "retail_payg_usd": 0.365384
         },
         {
           "resolution": "720p",
           "api_cost_usd": 0.5,
-          "club_web_usd": 0.675,
-          "retail_payg_usd": 1.1
+          "club_web_usd": 0.711538,
+          "retail_payg_usd": 0.711538
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 1,
-          "club_web_usd": 1.35,
-          "retail_payg_usd": 2.2
+          "club_web_usd": 1.423076,
+          "retail_payg_usd": 1.423076
         }
       ]
     },
@@ -253,15 +253,15 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 0.44,
-      "club_web_usd": 0.594,
+      "club_web_usd": 0.634615,
       "club_iap_usd": 0.64,
-      "retail_payg_usd": 0.968,
+      "retail_payg_usd": 0.634615,
       "resolutions": [
         {
           "resolution": "1080p",
           "api_cost_usd": 0.44,
-          "club_web_usd": 0.594,
-          "retail_payg_usd": 0.968
+          "club_web_usd": 0.634615,
+          "retail_payg_usd": 0.634615
         }
       ]
     },
@@ -271,28 +271,28 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_cost_usd": 1.575,
-      "club_web_usd": 2.12625,
-      "club_iap_usd": 2.28,
-      "retail_payg_usd": 3.465,
+      "api_cost_usd": 1.62,
+      "club_web_usd": 2.288461,
+      "club_iap_usd": 2.35,
+      "retail_payg_usd": 2.288461,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.81,
-          "club_web_usd": 1.0935,
-          "retail_payg_usd": 1.782
+          "club_web_usd": 1.153846,
+          "retail_payg_usd": 1.153846
         },
         {
           "resolution": "720p",
-          "api_cost_usd": 1.575,
-          "club_web_usd": 2.12625,
-          "retail_payg_usd": 3.465
+          "api_cost_usd": 1.62,
+          "club_web_usd": 2.288461,
+          "retail_payg_usd": 2.288461
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 4.05,
-          "club_web_usd": 5.4675,
-          "retail_payg_usd": 8.91
+          "club_web_usd": 5.692307,
+          "retail_payg_usd": 5.692307
         }
       ]
     },
@@ -303,21 +303,21 @@
       "tier": "top",
       "unit": "5s",
       "api_cost_usd": 0.7125,
-      "club_web_usd": 0.961875,
+      "club_web_usd": 1.01923,
       "club_iap_usd": 1.03,
-      "retail_payg_usd": 1.5675,
+      "retail_payg_usd": 1.01923,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.7125,
-          "club_web_usd": 0.961875,
-          "retail_payg_usd": 1.5675
+          "club_web_usd": 1.01923,
+          "retail_payg_usd": 1.01923
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 1.0625,
-          "club_web_usd": 1.434375,
-          "retail_payg_usd": 2.3375
+          "club_web_usd": 1.5,
+          "retail_payg_usd": 1.5
         }
       ]
     },
@@ -327,28 +327,28 @@
       "category": "video",
       "tier": "top",
       "unit": "5s",
-      "api_cost_usd": 1.025,
-      "club_web_usd": 1.38375,
-      "club_iap_usd": 1.49,
-      "retail_payg_usd": 2.255,
+      "api_cost_usd": 1.08,
+      "club_web_usd": 1.51923,
+      "club_iap_usd": 1.57,
+      "retail_payg_usd": 1.51923,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.54,
-          "club_web_usd": 0.729,
-          "retail_payg_usd": 1.188
+          "club_web_usd": 0.76923,
+          "retail_payg_usd": 0.76923
         },
         {
           "resolution": "720p",
-          "api_cost_usd": 1.025,
-          "club_web_usd": 1.38375,
-          "retail_payg_usd": 2.255
+          "api_cost_usd": 1.08,
+          "club_web_usd": 1.51923,
+          "retail_payg_usd": 1.51923
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 2.7,
-          "club_web_usd": 3.645,
-          "retail_payg_usd": 5.94
+          "club_web_usd": 3.807692,
+          "retail_payg_usd": 3.807692
         }
       ]
     },
@@ -358,22 +358,22 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_cost_usd": 1.025,
-      "club_web_usd": 1.38375,
-      "club_iap_usd": 1.49,
-      "retail_payg_usd": 2.255,
+      "api_cost_usd": 1.08,
+      "club_web_usd": 1.51923,
+      "club_iap_usd": 1.57,
+      "retail_payg_usd": 1.51923,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.54,
-          "club_web_usd": 0.729,
-          "retail_payg_usd": 1.188
+          "club_web_usd": 0.76923,
+          "retail_payg_usd": 0.76923
         },
         {
           "resolution": "720p",
-          "api_cost_usd": 1.025,
-          "club_web_usd": 1.38375,
-          "retail_payg_usd": 2.255
+          "api_cost_usd": 1.08,
+          "club_web_usd": 1.51923,
+          "retail_payg_usd": 1.51923
         }
       ]
     },
@@ -383,22 +383,22 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_cost_usd": 0.62,
-      "club_web_usd": 0.837,
-      "club_iap_usd": 0.9,
-      "retail_payg_usd": 1.364,
+      "api_cost_usd": 0.63,
+      "club_web_usd": 0.884615,
+      "club_iap_usd": 0.91,
+      "retail_payg_usd": 0.884615,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.295,
-          "club_web_usd": 0.39825,
-          "retail_payg_usd": 0.649
+          "club_web_usd": 0.423076,
+          "retail_payg_usd": 0.423076
         },
         {
           "resolution": "720p",
-          "api_cost_usd": 0.62,
-          "club_web_usd": 0.837,
-          "retail_payg_usd": 1.364
+          "api_cost_usd": 0.63,
+          "club_web_usd": 0.884615,
+          "retail_payg_usd": 0.884615
         }
       ]
     },
@@ -409,15 +409,15 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.5625,
-      "club_web_usd": 0.759375,
+      "club_web_usd": 0.807692,
       "club_iap_usd": 0.82,
-      "retail_payg_usd": 1.2375,
+      "retail_payg_usd": 0.807692,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.5625,
-          "club_web_usd": 0.759375,
-          "retail_payg_usd": 1.2375
+          "club_web_usd": 0.807692,
+          "retail_payg_usd": 0.807692
         }
       ]
     },
@@ -427,16 +427,16 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_cost_usd": 0.505,
-      "club_web_usd": 0.68175,
-      "club_iap_usd": 0.73,
-      "retail_payg_usd": 1.111,
+      "api_cost_usd": 0.56,
+      "club_web_usd": 0.788461,
+      "club_iap_usd": 0.81,
+      "retail_payg_usd": 0.788461,
       "resolutions": [
         {
           "resolution": "720p",
-          "api_cost_usd": 0.505,
-          "club_web_usd": 0.68175,
-          "retail_payg_usd": 1.111
+          "api_cost_usd": 0.56,
+          "club_web_usd": 0.788461,
+          "retail_payg_usd": 0.788461
         }
       ]
     },
@@ -446,16 +446,16 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_cost_usd": 0.425,
-      "club_web_usd": 0.57375,
-      "club_iap_usd": 0.62,
-      "retail_payg_usd": 0.935,
+      "api_cost_usd": 0.47,
+      "club_web_usd": 0.673076,
+      "club_iap_usd": 0.68,
+      "retail_payg_usd": 0.673076,
       "resolutions": [
         {
           "resolution": "720p",
-          "api_cost_usd": 0.425,
-          "club_web_usd": 0.57375,
-          "retail_payg_usd": 0.935
+          "api_cost_usd": 0.47,
+          "club_web_usd": 0.673076,
+          "retail_payg_usd": 0.673076
         }
       ]
     },
@@ -466,15 +466,15 @@
       "tier": "value",
       "unit": "5s",
       "api_cost_usd": 0.2,
-      "club_web_usd": 0.27,
+      "club_web_usd": 0.288461,
       "club_iap_usd": 0.29,
-      "retail_payg_usd": 0.44,
+      "retail_payg_usd": 0.288461,
       "resolutions": [
         {
           "resolution": "768p",
           "api_cost_usd": 0.2,
-          "club_web_usd": 0.27,
-          "retail_payg_usd": 0.44
+          "club_web_usd": 0.288461,
+          "retail_payg_usd": 0.288461
         }
       ]
     },
@@ -485,27 +485,27 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.4,
-      "club_web_usd": 0.54,
+      "club_web_usd": 0.576923,
       "club_iap_usd": 0.58,
-      "retail_payg_usd": 0.88,
+      "retail_payg_usd": 0.576923,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.2,
-          "club_web_usd": 0.27,
-          "retail_payg_usd": 0.44
+          "club_web_usd": 0.288461,
+          "retail_payg_usd": 0.288461
         },
         {
           "resolution": "720p",
           "api_cost_usd": 0.4,
-          "club_web_usd": 0.54,
-          "retail_payg_usd": 0.88
+          "club_web_usd": 0.576923,
+          "retail_payg_usd": 0.576923
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 0.8,
-          "club_web_usd": 1.08,
-          "retail_payg_usd": 1.76
+          "club_web_usd": 1.134615,
+          "retail_payg_usd": 1.134615
         }
       ]
     },
@@ -516,21 +516,21 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.4,
-      "club_web_usd": 0.54,
+      "club_web_usd": 0.576923,
       "club_iap_usd": 0.58,
-      "retail_payg_usd": 0.88,
+      "retail_payg_usd": 0.576923,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.4,
-          "club_web_usd": 0.54,
-          "retail_payg_usd": 0.88
+          "club_web_usd": 0.576923,
+          "retail_payg_usd": 0.576923
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 0.6,
-          "club_web_usd": 0.81,
-          "retail_payg_usd": 1.32
+          "club_web_usd": 0.846153,
+          "retail_payg_usd": 0.846153
         }
       ]
     },
@@ -540,22 +540,22 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_cost_usd": 0.3775,
-      "club_web_usd": 0.509625,
-      "club_iap_usd": 0.55,
-      "retail_payg_usd": 0.8305,
+      "api_cost_usd": 0.42,
+      "club_web_usd": 0.596153,
+      "club_iap_usd": 0.61,
+      "retail_payg_usd": 0.596153,
       "resolutions": [
         {
           "resolution": "720p",
-          "api_cost_usd": 0.3775,
-          "club_web_usd": 0.509625,
-          "retail_payg_usd": 0.8305
+          "api_cost_usd": 0.42,
+          "club_web_usd": 0.596153,
+          "retail_payg_usd": 0.596153
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 0.505,
-          "club_web_usd": 0.68175,
-          "retail_payg_usd": 1.111
+          "club_web_usd": 0.711538,
+          "retail_payg_usd": 0.711538
         }
       ]
     },
@@ -566,21 +566,21 @@
       "tier": "value",
       "unit": "5s",
       "api_cost_usd": 0.18,
-      "club_web_usd": 0.243,
+      "club_web_usd": 0.26923,
       "club_iap_usd": 0.26,
-      "retail_payg_usd": 0.396,
+      "retail_payg_usd": 0.26923,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.18,
-          "club_web_usd": 0.243,
-          "retail_payg_usd": 0.396
+          "club_web_usd": 0.26923,
+          "retail_payg_usd": 0.26923
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 0.36,
-          "club_web_usd": 0.486,
-          "retail_payg_usd": 0.792
+          "club_web_usd": 0.51923,
+          "retail_payg_usd": 0.51923
         }
       ]
     },
@@ -591,21 +591,21 @@
       "tier": "value",
       "unit": "5s",
       "api_cost_usd": 0.205,
-      "club_web_usd": 0.27675,
+      "club_web_usd": 0.288461,
       "club_iap_usd": 0.3,
-      "retail_payg_usd": 0.451,
+      "retail_payg_usd": 0.288461,
       "resolutions": [
         {
           "resolution": "480p",
           "api_cost_usd": 0.095,
-          "club_web_usd": 0.12825,
-          "retail_payg_usd": 0.209
+          "club_web_usd": 0.134615,
+          "retail_payg_usd": 0.134615
         },
         {
           "resolution": "720p",
           "api_cost_usd": 0.205,
-          "club_web_usd": 0.27675,
-          "retail_payg_usd": 0.451
+          "club_web_usd": 0.288461,
+          "retail_payg_usd": 0.288461
         }
       ]
     },
@@ -616,15 +616,15 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.35,
-      "club_web_usd": 0.4725,
+      "club_web_usd": 0.5,
       "club_iap_usd": 0.51,
-      "retail_payg_usd": 0.77,
+      "retail_payg_usd": 0.5,
       "resolutions": [
         {
           "resolution": "1080p",
           "api_cost_usd": 0.35,
-          "club_web_usd": 0.4725,
-          "retail_payg_usd": 0.77
+          "club_web_usd": 0.5,
+          "retail_payg_usd": 0.5
         }
       ]
     },
@@ -635,21 +635,21 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.35,
-      "club_web_usd": 0.4725,
+      "club_web_usd": 0.5,
       "club_iap_usd": 0.51,
-      "retail_payg_usd": 0.77,
+      "retail_payg_usd": 0.5,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.35,
-          "club_web_usd": 0.4725,
-          "retail_payg_usd": 0.77
+          "club_web_usd": 0.5,
+          "retail_payg_usd": 0.5
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 0.525,
-          "club_web_usd": 0.70875,
-          "retail_payg_usd": 1.155
+          "club_web_usd": 0.75,
+          "retail_payg_usd": 0.75
         }
       ]
     },
@@ -660,15 +660,15 @@
       "tier": "premium",
       "unit": "6s",
       "api_cost_usd": 0.432,
-      "club_web_usd": 0.5832,
+      "club_web_usd": 0.615384,
       "club_iap_usd": 0.63,
-      "retail_payg_usd": 0.9504,
+      "retail_payg_usd": 0.615384,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.432,
-          "club_web_usd": 0.5832,
-          "retail_payg_usd": 0.9504
+          "club_web_usd": 0.615384,
+          "retail_payg_usd": 0.615384
         }
       ]
     },
@@ -679,21 +679,21 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.5,
-      "club_web_usd": 0.675,
+      "club_web_usd": 0.711538,
       "club_iap_usd": 0.72,
-      "retail_payg_usd": 1.1,
+      "retail_payg_usd": 0.711538,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.5,
-          "club_web_usd": 0.675,
-          "retail_payg_usd": 1.1
+          "club_web_usd": 0.711538,
+          "retail_payg_usd": 0.711538
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 1,
-          "club_web_usd": 1.35,
-          "retail_payg_usd": 2.2
+          "club_web_usd": 1.423076,
+          "retail_payg_usd": 1.423076
         }
       ]
     },
@@ -704,21 +704,21 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 2.3,
-      "club_web_usd": 3.105,
+      "club_web_usd": 3.230769,
       "club_iap_usd": 3.33,
-      "retail_payg_usd": 5.06,
+      "retail_payg_usd": 3.230769,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 2.3,
-          "club_web_usd": 3.105,
-          "retail_payg_usd": 5.06
+          "club_web_usd": 3.230769,
+          "retail_payg_usd": 3.230769
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 5.75,
-          "club_web_usd": 7.7625,
-          "retail_payg_usd": 12.65
+          "club_web_usd": 8.076923,
+          "retail_payg_usd": 8.076923
         }
       ]
     },
@@ -729,21 +729,21 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.95,
-      "club_web_usd": 1.2825,
+      "club_web_usd": 1.346153,
       "club_iap_usd": 1.38,
-      "retail_payg_usd": 2.09,
+      "retail_payg_usd": 1.346153,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.95,
-          "club_web_usd": 1.2825,
-          "retail_payg_usd": 2.09
+          "club_web_usd": 1.346153,
+          "retail_payg_usd": 1.346153
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 1.9,
-          "club_web_usd": 2.565,
-          "retail_payg_usd": 4.18
+          "club_web_usd": 2.673076,
+          "retail_payg_usd": 2.673076
         }
       ]
     },
@@ -754,27 +754,27 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 2.3,
-      "club_web_usd": 3.105,
+      "club_web_usd": 3.230769,
       "club_iap_usd": 3.33,
-      "retail_payg_usd": 5.06,
+      "retail_payg_usd": 3.230769,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 2.3,
-          "club_web_usd": 3.105,
-          "retail_payg_usd": 5.06
+          "club_web_usd": 3.230769,
+          "retail_payg_usd": 3.230769
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 5.75,
-          "club_web_usd": 7.7625,
-          "retail_payg_usd": 12.65
+          "club_web_usd": 8.076923,
+          "retail_payg_usd": 8.076923
         },
         {
           "resolution": "4k",
           "api_cost_usd": 9.2,
-          "club_web_usd": 12.42,
-          "retail_payg_usd": 20.24
+          "club_web_usd": 12.923076,
+          "retail_payg_usd": 12.923076
         }
       ]
     },
@@ -785,21 +785,21 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.95,
-      "club_web_usd": 1.2825,
+      "club_web_usd": 1.346153,
       "club_iap_usd": 1.38,
-      "retail_payg_usd": 2.09,
+      "retail_payg_usd": 1.346153,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.95,
-          "club_web_usd": 1.2825,
-          "retail_payg_usd": 2.09
+          "club_web_usd": 1.346153,
+          "retail_payg_usd": 1.346153
         },
         {
           "resolution": "1080p",
           "api_cost_usd": 1.9,
-          "club_web_usd": 2.565,
-          "retail_payg_usd": 4.18
+          "club_web_usd": 2.673076,
+          "retail_payg_usd": 2.673076
         }
       ]
     },
@@ -810,15 +810,15 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.135,
-      "club_web_usd": 0.18225,
+      "club_web_usd": 0.192307,
       "club_iap_usd": 0.2,
-      "retail_payg_usd": 0.297,
+      "retail_payg_usd": 0.192307,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.135,
-          "club_web_usd": 0.18225,
-          "retail_payg_usd": 0.297
+          "club_web_usd": 0.192307,
+          "retail_payg_usd": 0.192307
         }
       ]
     },
@@ -829,15 +829,15 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.315,
-      "club_web_usd": 0.42525,
+      "club_web_usd": 0.442307,
       "club_iap_usd": 0.46,
-      "retail_payg_usd": 0.693,
+      "retail_payg_usd": 0.442307,
       "resolutions": [
         {
           "resolution": "1080p",
           "api_cost_usd": 0.315,
-          "club_web_usd": 0.42525,
-          "retail_payg_usd": 0.693
+          "club_web_usd": 0.442307,
+          "retail_payg_usd": 0.442307
         }
       ]
     },
@@ -847,16 +847,16 @@
       "category": "video",
       "tier": "premium",
       "unit": "5s",
-      "api_cost_usd": 0.315,
-      "club_web_usd": 0.42525,
-      "club_iap_usd": 0.46,
-      "retail_payg_usd": 0.693,
+      "api_cost_usd": 0.35,
+      "club_web_usd": 0.5,
+      "club_iap_usd": 0.51,
+      "retail_payg_usd": 0.5,
       "resolutions": [
         {
           "resolution": "1080p",
-          "api_cost_usd": 0.315,
-          "club_web_usd": 0.42525,
-          "retail_payg_usd": 0.693
+          "api_cost_usd": 0.35,
+          "club_web_usd": 0.5,
+          "retail_payg_usd": 0.5
         }
       ]
     },
@@ -867,15 +867,15 @@
       "tier": "premium",
       "unit": "5s",
       "api_cost_usd": 0.3,
-      "club_web_usd": 0.405,
+      "club_web_usd": 0.423076,
       "club_iap_usd": 0.43,
-      "retail_payg_usd": 0.66,
+      "retail_payg_usd": 0.423076,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.3,
-          "club_web_usd": 0.405,
-          "retail_payg_usd": 0.66
+          "club_web_usd": 0.423076,
+          "retail_payg_usd": 0.423076
         }
       ]
     },
@@ -886,15 +886,15 @@
       "tier": "value",
       "unit": "6s",
       "api_cost_usd": 0.15,
-      "club_web_usd": 0.2025,
+      "club_web_usd": 0.211538,
       "club_iap_usd": 0.22,
-      "retail_payg_usd": 0.33,
+      "retail_payg_usd": 0.211538,
       "resolutions": [
         {
           "resolution": "768p",
           "api_cost_usd": 0.15,
-          "club_web_usd": 0.2025,
-          "retail_payg_usd": 0.33
+          "club_web_usd": 0.211538,
+          "retail_payg_usd": 0.211538
         }
       ]
     },
@@ -905,15 +905,15 @@
       "tier": "premium",
       "unit": "6s",
       "api_cost_usd": 0.285,
-      "club_web_usd": 0.38475,
+      "club_web_usd": 0.403846,
       "club_iap_usd": 0.41,
-      "retail_payg_usd": 0.627,
+      "retail_payg_usd": 0.403846,
       "resolutions": [
         {
           "resolution": "1080p",
           "api_cost_usd": 0.285,
-          "club_web_usd": 0.38475,
-          "retail_payg_usd": 0.627
+          "club_web_usd": 0.403846,
+          "retail_payg_usd": 0.403846
         }
       ]
     },
@@ -924,15 +924,15 @@
       "tier": "premium",
       "unit": "6s",
       "api_cost_usd": 0.27,
-      "club_web_usd": 0.3645,
+      "club_web_usd": 0.384615,
       "club_iap_usd": 0.39,
-      "retail_payg_usd": 0.594,
+      "retail_payg_usd": 0.384615,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.27,
-          "club_web_usd": 0.3645,
-          "retail_payg_usd": 0.594
+          "club_web_usd": 0.384615,
+          "retail_payg_usd": 0.384615
         }
       ]
     },
@@ -943,15 +943,15 @@
       "tier": "value",
       "unit": "6s",
       "api_cost_usd": 0.135,
-      "club_web_usd": 0.18225,
+      "club_web_usd": 0.192307,
       "club_iap_usd": 0.2,
-      "retail_payg_usd": 0.297,
+      "retail_payg_usd": 0.192307,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.135,
-          "club_web_usd": 0.18225,
-          "retail_payg_usd": 0.297
+          "club_web_usd": 0.192307,
+          "retail_payg_usd": 0.192307
         }
       ]
     },
@@ -962,15 +962,15 @@
       "tier": "premium",
       "unit": "8s",
       "api_cost_usd": 0.15,
-      "club_web_usd": 0.2025,
+      "club_web_usd": 0.211538,
       "club_iap_usd": 0.22,
-      "retail_payg_usd": 0.33,
+      "retail_payg_usd": 0.211538,
       "resolutions": [
         {
           "resolution": "720p",
           "api_cost_usd": 0.15,
-          "club_web_usd": 0.2025,
-          "retail_payg_usd": 0.33
+          "club_web_usd": 0.211538,
+          "retail_payg_usd": 0.211538
         }
       ]
     },
@@ -981,9 +981,9 @@
       "tier": "top",
       "unit": "1 image",
       "api_cost_usd": 0.063,
-      "club_web_usd": 0.08505,
+      "club_web_usd": 0.096153,
       "club_iap_usd": 0.091,
-      "retail_payg_usd": 0.1386
+      "retail_payg_usd": 0.096153
     },
     {
       "id": "nano_banana_pro",
@@ -992,9 +992,9 @@
       "tier": "top",
       "unit": "1 image",
       "api_cost_usd": 0.09,
-      "club_web_usd": 0.1215,
+      "club_web_usd": 0.134615,
       "club_iap_usd": 0.13,
-      "retail_payg_usd": 0.198
+      "retail_payg_usd": 0.134615
     },
     {
       "id": "gpt_image_15",
@@ -1003,9 +1003,9 @@
       "tier": "top",
       "unit": "1 image",
       "api_cost_usd": 0.11,
-      "club_web_usd": 0.1485,
+      "club_web_usd": 0.173076,
       "club_iap_usd": 0.16,
-      "retail_payg_usd": 0.242
+      "retail_payg_usd": 0.173076
     },
     {
       "id": "seedream_55",
@@ -1013,10 +1013,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_cost_usd": 0.0315,
-      "club_web_usd": 0.042525,
-      "club_iap_usd": 0.046,
-      "retail_payg_usd": 0.0693
+      "api_cost_usd": 0.03325,
+      "club_web_usd": 0.057692,
+      "club_iap_usd": 0.048,
+      "retail_payg_usd": 0.057692
     },
     {
       "id": "ideogram_46_dev",
@@ -1025,21 +1025,21 @@
       "tier": "top",
       "unit": "1 image",
       "api_cost_usd": 0.025,
-      "club_web_usd": 0.03375,
+      "club_web_usd": 0.038461,
       "club_iap_usd": 0.036,
-      "retail_payg_usd": 0.055,
+      "retail_payg_usd": 0.038461,
       "resolutions": [
         {
           "resolution": "2k",
           "api_cost_usd": 0.025,
-          "club_web_usd": 0.03375,
-          "retail_payg_usd": 0.055
+          "club_web_usd": 0.038461,
+          "retail_payg_usd": 0.038461
         },
         {
           "resolution": "4k",
           "api_cost_usd": 0.05,
-          "club_web_usd": 0.0675,
-          "retail_payg_usd": 0.11
+          "club_web_usd": 0.076923,
+          "retail_payg_usd": 0.076923
         }
       ]
     },
@@ -1050,9 +1050,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.01,
-      "club_web_usd": 0.0135,
+      "club_web_usd": 0.01923,
       "club_iap_usd": 0.014,
-      "retail_payg_usd": 0.022
+      "retail_payg_usd": 0.01923
     },
     {
       "id": "flux2_pro",
@@ -1061,9 +1061,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.035,
-      "club_web_usd": 0.04725,
+      "club_web_usd": 0.057692,
       "club_iap_usd": 0.051,
-      "retail_payg_usd": 0.077
+      "retail_payg_usd": 0.057692
     },
     {
       "id": "flux31",
@@ -1072,9 +1072,9 @@
       "tier": "premium",
       "unit": "1 image",
       "api_cost_usd": 0.06,
-      "club_web_usd": 0.081,
+      "club_web_usd": 0.096153,
       "club_iap_usd": 0.087,
-      "retail_payg_usd": 0.132
+      "retail_payg_usd": 0.096153
     },
     {
       "id": "flux_kontext_max",
@@ -1083,9 +1083,9 @@
       "tier": "premium",
       "unit": "1 image",
       "api_cost_usd": 0.05,
-      "club_web_usd": 0.0675,
+      "club_web_usd": 0.076923,
       "club_iap_usd": 0.072,
-      "retail_payg_usd": 0.11
+      "retail_payg_usd": 0.076923
     },
     {
       "id": "seedream_5_pro",
@@ -1093,10 +1093,10 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_cost_usd": 0.07,
-      "club_web_usd": 0.0945,
-      "club_iap_usd": 0.1,
-      "retail_payg_usd": 0.154
+      "api_cost_usd": 0.081,
+      "club_web_usd": 0.115384,
+      "club_iap_usd": 0.12,
+      "retail_payg_usd": 0.115384
     },
     {
       "id": "qwen3_pro",
@@ -1105,9 +1105,9 @@
       "tier": "premium",
       "unit": "1 image",
       "api_cost_usd": 0.06,
-      "club_web_usd": 0.081,
+      "club_web_usd": 0.096153,
       "club_iap_usd": 0.087,
-      "retail_payg_usd": 0.132
+      "retail_payg_usd": 0.096153
     },
     {
       "id": "flux2_flex",
@@ -1116,9 +1116,9 @@
       "tier": "premium",
       "unit": "1 image",
       "api_cost_usd": 0.07,
-      "club_web_usd": 0.0945,
+      "club_web_usd": 0.115384,
       "club_iap_usd": 0.1,
-      "retail_payg_usd": 0.154
+      "retail_payg_usd": 0.115384
     },
     {
       "id": "seedream_45",
@@ -1126,10 +1126,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_cost_usd": 0.0325,
-      "club_web_usd": 0.043875,
-      "club_iap_usd": 0.047,
-      "retail_payg_usd": 0.0715
+      "api_cost_usd": 0.04,
+      "club_web_usd": 0.057692,
+      "club_iap_usd": 0.058,
+      "retail_payg_usd": 0.057692
     },
     {
       "id": "imagen4_ultra",
@@ -1138,9 +1138,9 @@
       "tier": "premium",
       "unit": "1 image",
       "api_cost_usd": 0.06,
-      "club_web_usd": 0.081,
+      "club_web_usd": 0.096153,
       "club_iap_usd": 0.087,
-      "retail_payg_usd": 0.132
+      "retail_payg_usd": 0.096153
     },
     {
       "id": "nano_banana_21",
@@ -1149,9 +1149,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.03,
-      "club_web_usd": 0.0405,
+      "club_web_usd": 0.057692,
       "club_iap_usd": 0.043,
-      "retail_payg_usd": 0.066
+      "retail_payg_usd": 0.057692
     },
     {
       "id": "kling4_image",
@@ -1159,10 +1159,10 @@
       "category": "photo",
       "tier": "premium",
       "unit": "1 image",
-      "api_cost_usd": 0.0565,
-      "club_web_usd": 0.076275,
-      "club_iap_usd": 0.082,
-      "retail_payg_usd": 0.1243
+      "api_cost_usd": 0.063,
+      "club_web_usd": 0.096153,
+      "club_iap_usd": 0.091,
+      "retail_payg_usd": 0.096153
     },
     {
       "id": "flux31_fast",
@@ -1171,9 +1171,9 @@
       "tier": "premium",
       "unit": "1 image",
       "api_cost_usd": 0.04,
-      "club_web_usd": 0.054,
+      "club_web_usd": 0.057692,
       "club_iap_usd": 0.058,
-      "retail_payg_usd": 0.088
+      "retail_payg_usd": 0.057692
     },
     {
       "id": "ideogram_v3",
@@ -1182,9 +1182,9 @@
       "tier": "premium",
       "unit": "1 image",
       "api_cost_usd": 0.05,
-      "club_web_usd": 0.0675,
+      "club_web_usd": 0.076923,
       "club_iap_usd": 0.072,
-      "retail_payg_usd": 0.11
+      "retail_payg_usd": 0.076923
     },
     {
       "id": "gpt_image_26",
@@ -1192,10 +1192,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_cost_usd": 0.025,
-      "club_web_usd": 0.03375,
-      "club_iap_usd": 0.036,
-      "retail_payg_usd": 0.055
+      "api_cost_usd": 0.027,
+      "club_web_usd": 0.038461,
+      "club_iap_usd": 0.039,
+      "retail_payg_usd": 0.038461
     },
     {
       "id": "flux_kontext_pro",
@@ -1204,9 +1204,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.025,
-      "club_web_usd": 0.03375,
+      "club_web_usd": 0.038461,
       "club_iap_usd": 0.036,
-      "retail_payg_usd": 0.055
+      "retail_payg_usd": 0.038461
     },
     {
       "id": "wan27_image",
@@ -1214,10 +1214,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_cost_usd": 0.024,
-      "club_web_usd": 0.0324,
-      "club_iap_usd": 0.035,
-      "retail_payg_usd": 0.0528
+      "api_cost_usd": 0.03,
+      "club_web_usd": 0.057692,
+      "club_iap_usd": 0.043,
+      "retail_payg_usd": 0.057692
     },
     {
       "id": "nano_banana_lite",
@@ -1226,9 +1226,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.02,
-      "club_web_usd": 0.027,
+      "club_web_usd": 0.038461,
       "club_iap_usd": 0.029,
-      "retail_payg_usd": 0.044
+      "retail_payg_usd": 0.038461
     },
     {
       "id": "nano_banana",
@@ -1237,9 +1237,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.02,
-      "club_web_usd": 0.027,
+      "club_web_usd": 0.038461,
       "club_iap_usd": 0.029,
-      "retail_payg_usd": 0.044
+      "retail_payg_usd": 0.038461
     },
     {
       "id": "imagen4_fast",
@@ -1248,9 +1248,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.02,
-      "club_web_usd": 0.027,
+      "club_web_usd": 0.038461,
       "club_iap_usd": 0.029,
-      "retail_payg_usd": 0.044
+      "retail_payg_usd": 0.038461
     },
     {
       "id": "grok_photo",
@@ -1258,10 +1258,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_cost_usd": 0.02,
-      "club_web_usd": 0.027,
-      "club_iap_usd": 0.029,
-      "retail_payg_usd": 0.044
+      "api_cost_usd": 0.022,
+      "club_web_usd": 0.038461,
+      "club_iap_usd": 0.032,
+      "retail_payg_usd": 0.038461
     },
     {
       "id": "seedream_50_flash",
@@ -1270,9 +1270,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.0162,
-      "club_web_usd": 0.02187,
+      "club_web_usd": 0.038461,
       "club_iap_usd": 0.023,
-      "retail_payg_usd": 0.03564
+      "retail_payg_usd": 0.038461
     },
     {
       "id": "ideogram_v3_turbo",
@@ -1281,9 +1281,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.0175,
-      "club_web_usd": 0.023625,
+      "club_web_usd": 0.038461,
       "club_iap_usd": 0.025,
-      "retail_payg_usd": 0.0385
+      "retail_payg_usd": 0.038461
     },
     {
       "id": "flux3_klein",
@@ -1292,9 +1292,9 @@
       "tier": "value",
       "unit": "1 image",
       "api_cost_usd": 0.0125,
-      "club_web_usd": 0.016875,
+      "club_web_usd": 0.01923,
       "club_iap_usd": 0.018,
-      "retail_payg_usd": 0.0275
+      "retail_payg_usd": 0.01923
     },
     {
       "id": "z_image",
@@ -1302,10 +1302,10 @@
       "category": "photo",
       "tier": "value",
       "unit": "1 image",
-      "api_cost_usd": 0.004,
-      "club_web_usd": 0.0054,
-      "club_iap_usd": 0.0058,
-      "retail_payg_usd": 0.0088
+      "api_cost_usd": 0.005,
+      "club_web_usd": 0.01923,
+      "club_iap_usd": 0.0072,
+      "retail_payg_usd": 0.01923
     },
     {
       "id": "suno-v6",
@@ -1314,9 +1314,9 @@
       "tier": "top",
       "unit": "2 tracks",
       "api_cost_usd": 0.06,
-      "club_web_usd": 0.081,
+      "club_web_usd": 0.096153,
       "club_iap_usd": 0.087,
-      "retail_payg_usd": 0.132
+      "retail_payg_usd": 0.096153
     },
     {
       "id": "seed_audio_15",
@@ -1325,9 +1325,9 @@
       "tier": "premium",
       "unit": "10s dub",
       "api_cost_usd": 0.1,
-      "club_web_usd": 0.135,
+      "club_web_usd": 0.153846,
       "club_iap_usd": 0.14,
-      "retail_payg_usd": 0.22
+      "retail_payg_usd": 0.153846
     },
     {
       "id": "image_upscale",
@@ -1336,9 +1336,9 @@
       "tier": "value",
       "unit": "1 image → 4K",
       "api_cost_usd": 0.01,
-      "club_web_usd": 0.0135,
+      "club_web_usd": 0.01923,
       "club_iap_usd": 0.014,
-      "retail_payg_usd": 0.022
+      "retail_payg_usd": 0.01923
     }
   ]
 }
